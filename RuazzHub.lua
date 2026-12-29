@@ -59915,6 +59915,7 @@ Fn___RKCompactEsp = function()
     v7 = r15
     r15 = Util_Fn_10081({ { v4 } })
     v8 = r15
+    v5 = Color3.new(0.6980392336845398, 0.8039215803146362, 0.8352941274642944)
     r15 = ESP_Fn_581({ { v4 }, { v5 } })
     v9 = r15
     r15 = Plain_ESP_UpdateCategory({ { v8 }, { v6 }, { v9 }, { v4 } })
@@ -63485,6 +63486,7 @@ Combat_Fn_7812 = function(__up)
         v16 = r31
         r31 = RunSer.Heartbeat
         r31, r32 = r31.Connect, r31
+        v14 = 0.05
         r33 = Combat_Fn_9335({ __up[1], _C13, { v16 }, { v10 }, { v11 }, _C15, { v14 }, { v2 }, { v5 } })
         r31(r32, r33)
         _C17[1] = 362384187
@@ -84799,7 +84801,7 @@ UI_Fn_7006 = function(__up)
                 r6 = r6()
                 r6 = r6.Flags
                 r4 = table.pack(r4(r5, r6))
-                r2(__up[1][1], table.unpack(r4, 1, r4.n))
+                pcall(r2, __up[1][1], table.unpack(r4, 1, r4.n))
                 break
             else
                 break
@@ -98514,6 +98516,7 @@ Hub_Main = function(__up)
         _R[71] = {}
         _R[525] = Util_Fn_7418({ { _R[71] }, _C[68], _C[69], _C[70] })
         _R[72] = _R[525]
+        _R[62] = 200
         _R[525] = Util_Fn_5456({ _C[70], _C[69], _C[68], { _R[72] }, { _R[67] }, { _R[62] }, _C[55], _C[57], _C[59] })
         _R[73] = _R[525]
         _R[525] = pcall
@@ -98583,6 +98586,7 @@ Hub_Main = function(__up)
         _C[76][1] = 0
         _C[77][1] = nil
         _C[78][1] = nil
+        _R[61] = 2.5
         _R[535] = Fn__tp({ { _R[38] }, _C[59], _C[52], _C[60], _C[55], { _R[72] }, _C[58], _C[57], { _R[67] }, _C[77], _C[78], _C[76], { _R[75] }, { _R[66] }, { _R[61] }, { _R[73] }, { _R[71] }, _C[69], _C[68] })
         _tp = _R[535]
         _R[511] = RunSer.Heartbeat
@@ -101823,7 +101827,8 @@ Hub_Main = function(__up)
         _R[512] = UI_Fn_7006({ { _R[94] }, { _R[88] }, _C[95] })
         _R[96] = _R[512]
         _C[95][1] = bit32.bxor(_C[95][1], __vm_key__ - 3743029867)
-        _R[515] = UI_NormalizeControlConfig({ { _R[96] }, { _R[38] }, _C[55], { _R[72] }, _C[57], _C[60], { _R[87] }, { _R[97] } })
+        _C[97] = { nil }
+        _R[515] = UI_NormalizeControlConfig({ { _R[96] }, { _R[38] }, _C[55], { _R[72] }, _C[57], _C[60], { _R[87] }, _C[97] })
         _R[501] = _R[515]
         _R[515] = _R[87]
         _R[515], _R[516] = _R[515].CreateWindow, _R[515]
@@ -101857,6 +101862,7 @@ Hub_Main = function(__up)
         _R[523] = _R[523].Flags["TweenSpeedV4"]
         _R[522] = _R[522](_R[523])
         _R[97] = bit32.bxor(arg1, 1293159781)
+        _C[97][1] = _R[97]
         if _R[522] then
             _R[511] = _R[520]
             _R[512] = _R[521]
@@ -103338,7 +103344,8 @@ Hub_Main = function(__up)
                 path = "Sea1/Sky/Electric Fighting Teacher",
                 point = Vector3.new(-4631.240234375, 13.460000038146973, -355.3599853515625),
             }
-            _R[631] = Route_Sea1SkyElectricFightingTeacher({ { _R[228] }, { _R[216] }, _C[189] })
+            _C[228] = { nil }
+            _R[631] = Route_Sea1SkyElectricFightingTeacher({ _C[228], { _R[216] }, _C[189] })
             _R[629].run = _R[631]
             _R[632] = {
                 path = "Sea1/Sky/Unexpected Guest",
@@ -103639,6 +103646,7 @@ Hub_Main = function(__up)
             _R[519](_R[520])
             arg1 = bit32.bxor(arg1, 1164891421)
             _R[228] = _R[565]
+            if _C[228] then _C[228][1] = _R[228] end
         end
         _R[511] = _R[503]
         _R[511], _R[512] = _R[511].Section, _R[511]
@@ -105117,6 +105125,7 @@ Hub_Main = function(__up)
         _R[665], _R[666] = _R[501](52379004, "Toggle", _R[660])
         _R[657](_R[658], _R[666])
         _R[667] = task.spawn
+        _R[318] = Vector3.new(10273.720703125, -2156.578125, 9630.796875)
         _R[668] = Util_Fn_4973({ { _R[318] } })
         _R[667](_R[668])
         _R[318] = Vector3.new(10273.720703125, -2156.578125, 9630.796875)
@@ -105497,7 +105506,8 @@ Hub_Main = function(__up)
             _C[335][1] = 0
             _C[336][1] = false
             _R[522] = task.spawn
-            _R[523] = Util_Fn_6911({ _C[335], { _R[334] }, { _R[333] }, { _R[98] }, { _R[92] }, { _R[332] }, _C[336], { _R[38] } })
+            _R[332] = Vector3.new(5714, 19, 254)
+        _R[523] = Util_Fn_6911({ _C[335], { _R[334] }, { _R[333] }, { _R[98] }, { _R[92] }, { _R[332] }, _C[336], { _R[38] } })
             _R[522](_R[523])
             _R[522] = _R[502]
             _R[522], _R[523] = _R[522].Toggle, _R[522]
@@ -107314,7 +107324,8 @@ Hub_Main = function(__up)
                 _R[417] = 500
                 _R[562] = Util_Fn_2087
                 _R[419] = _R[562]
-                _R[562] = Route_Sea1FountainSewerGangs({ { _R[417] }, { _R[418] } })
+                _R[418] = 5
+        _R[562] = Route_Sea1FountainSewerGangs({ { _R[417] }, { _R[418] } })
                 _R[420] = _R[562]
                 _R[562] = task.spawn
                 _R[563] = Route_Sea1UnderwaterCityBeyondTheBubble({ { _R[42] }, { _R[38] }, { _R[417] }, { _R[420] }, _C[415], { _R[416] }, { _R[419] } })
@@ -107412,7 +107423,8 @@ Hub_Main = function(__up)
             _R[428].Purple = true
             _R[428].Red = true
             _R[523] = task.spawn
-            _R[524] = Util_Fn_2924({ _C[425], { _R[427] }, _C[422], _C[423], { _R[424] }, { _R[426] }, { _R[428] }, { _R[98] }, { _R[92] } })
+            _R[424] = 420
+        _R[524] = Util_Fn_2924({ _C[425], { _R[427] }, _C[422], _C[423], { _R[424] }, { _R[426] }, { _R[428] }, { _R[98] }, { _R[92] } })
             _R[523](_R[524])
             _R[523] = _R[512]
             _R[523], _R[524] = _R[523].Toggle, _R[523]
@@ -108093,6 +108105,7 @@ Hub_Main = function(__up)
         _R[537] = Util_Fn_8999({ { _R[468] } })
         _R[473] = _R[537]
         _R[537] = task.spawn
+        _R[474] = 2500
         _R[538] = SeaEvent_Fn_5056({ { _R[474] }, { _R[473] }, { _R[468] }, { _R[98] }, { _R[92] } })
         _R[537](_R[538])
         _R[537] = _R[511]
