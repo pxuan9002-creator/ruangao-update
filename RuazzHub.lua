@@ -98784,30 +98784,31 @@ Hub_Main = function(__up)
         local Library = { Controls = {}, Flags = {}, Windows = {}, Version = "2.0" }
 
         local Theme = {
-        	Background = Color3.fromRGB(27, 30, 36),
-        	Sidebar = Color3.fromRGB(33, 37, 44),
-        	Surface = Color3.fromRGB(38, 43, 51),
-        	Element = Color3.fromRGB(48, 54, 64),
-        	ElementHover = Color3.fromRGB(60, 67, 79),
-        	Stroke = Color3.fromRGB(88, 98, 114),
-        	Text = Color3.fromRGB(248, 249, 252),
-        	SubText = Color3.fromRGB(205, 210, 222),
-        	Off = Color3.fromRGB(69, 77, 91),
+        	Background = Color3.fromRGB(18, 15, 19),
+        	Sidebar = Color3.fromRGB(13, 10, 14),
+        	Surface = Color3.fromRGB(24, 19, 25),
+        	Element = Color3.fromRGB(30, 23, 31),
+        	ElementHover = Color3.fromRGB(43, 32, 45),
+        	Stroke = Color3.fromRGB(108, 46, 62),
+        	Text = Color3.fromRGB(255, 241, 242),
+        	SubText = Color3.fromRGB(172, 156, 168),
+        	Off = Color3.fromRGB(59, 45, 60),
         	Success = Color3.fromRGB(68, 198, 132),
-        	Warn = Color3.fromRGB(238, 182, 74),
-        	Error = Color3.fromRGB(235, 87, 99),
+        	Warn = Color3.fromRGB(245, 158, 11),
+        	Error = Color3.fromRGB(251, 113, 133),
         	Font = Enum.Font.Gotham,
         	FontBold = Enum.Font.GothamBold,
         }
 
         Library.Themes = {
+        	Crimson = { Color3.fromRGB(251, 113, 133), Color3.fromRGB(245, 158, 11) },
         	Violet = { Color3.fromRGB(124, 96, 246), Color3.fromRGB(98, 146, 246) },
         	Rose = { Color3.fromRGB(228, 92, 136), Color3.fromRGB(238, 142, 102) },
         	Emerald = { Color3.fromRGB(54, 190, 134), Color3.fromRGB(64, 158, 228) },
         	Sunset = { Color3.fromRGB(232, 106, 72), Color3.fromRGB(224, 68, 124) },
         	Ice = { Color3.fromRGB(96, 178, 238), Color3.fromRGB(154, 132, 236) },
         }
-        Library.ThemeNames = { "Violet", "Rose", "Emerald", "Sunset", "Ice" }
+        Library.ThemeNames = { "Crimson", "Violet", "Rose", "Emerald", "Sunset", "Ice" }
         Library.EffectNames = { "None", "Snow", "Rain", "Sakura", "Stars", "Embers", "Bubbles", "Fireflies" }
 
         local TabIcons = {
@@ -98997,11 +98998,168 @@ Hub_Main = function(__up)
         	end)
         end
 
+
+        local __RUAZZ_VI_EXACT = {
+        	["Discord"] = "Cộng Đồng",
+        	["Server"] = "Server",
+        	["Shop"] = "Cửa Hàng",
+        	["Farm"] = "Cày Cấp",
+        	["Hop Farm"] = "Đổi SV Cày",
+        	["Auto Level 3000"] = "Auto Cấp 3000",
+        	["Christmas Event"] = "Sự Kiện Noel",
+        	["Quest And Item"] = "Nhiệm Vụ & Đồ",
+        	["Combat Settings"] = "Chiến Đấu",
+        	["Stack Farming"] = "Cày Gộp",
+        	["PVP"] = "PvP / Aim",
+        	["Fishing/Slap Fish"] = "Câu & Vả Cá",
+        	["Esp"] = "Định Vị ESP",
+        	["Fruits / Raid"] = "Trái & Raid",
+        	["Teleport Island"] = "Dịch Chuyển",
+        	["Stats"] = "Chỉ Số",
+        	["Upgrade Race"] = "Nâng Tộc",
+        	["Sea Event"] = "Sự Kiện Biển",
+        	["Draco/Prehistoric"] = "Draco & Tiền Sử",
+        	["Settings"] = "Cài Đặt",
+        	["Discord Webhook"] = "Webhook",
+        	["UI Settings"] = "Giao Diện",
+        	-- Sections
+        	["Checking Farm"] = "Trạng Thái Cày",
+        	["Melee"] = "Võ Thuật",
+        	["Sword"] = "Kiếm",
+        	["Gun"] = "Súng",
+        	["Abilities Shop"] = "Kỹ Năng",
+        	["Misc Shop"] = "Cửa Hàng Khác",
+        	["Hourly Presents"] = "Quà Mỗi Giờ",
+        	["Weapon & Position"] = "Vũ Khí & Vị Trí",
+        	["Global Skill Spam"] = "Tự Tung Chiêu",
+        	["Attack"] = "Tấn Công",
+        	["Bring Mobs"] = "Gom Quái",
+        	["Auto Abilities"] = "Tự Bật Kỹ Năng",
+        	["Secret Quest Sea 1"] = "Nhiệm Vụ Ẩn Sea 1",
+        	["Combat V2"] = "Chiến Đấu V2",
+        	["Boss Farm"] = "Săn Boss",
+        	["Miscellanea / Quest"] = "Nhiệm Vụ Phụ",
+        	["Miscellanea / Mastery"] = "Cày Thông Thạo",
+        	["Buso/Aura Colours"] = "Màu Haki Vũ Trang",
+        	["Instinct / Observation"] = "Haki Quan Sát",
+        	["Haki Quests"] = "Nhiệm Vụ Haki",
+        	["Quest Farming"] = "Cày Nhiệm Vụ",
+        	["Multi Farm"] = "Cày Đa Mục Tiêu",
+        	["Combat / Aimbot"] = "Chiến Đấu / Aimbot",
+        	["Skull Guitar and Misc"] = "Đàn Linh Hồn & Khác",
+        	["Tushita + Yama"] = "Tushita + Yama",
+        	["Cursed Dual Katana"] = "Song Kiếm CDK",
+        	["Interface"] = "Giao Diện",
+        	["Effects"] = "Hiệu Ứng Nền",
+        	["Menu"] = "Hệ Thống Menu",
+        	-- Common Controls
+        	["Theme"] = "Chủ Đề Màu",
+        	["Window Transparency"] = "Độ Trong Suốt",
+        	["Toggle Menu Key"] = "Phím Bật/Tắt Menu",
+        	["Enable Effects"] = "Bật Hiệu Ứng Nền",
+        	["Effect"] = "Kiểu Hiệu Ứng",
+        	["Area"] = "Vùng Hiển Thị",
+        	["Amount"] = "Số Lượng Hạt",
+        	["Speed"] = "Tốc Độ Hiệu Ứng",
+        	["Particle Color"] = "Màu Hạt",
+        	["Reset Particle Color"] = "Đặt Lại Màu Hạt",
+        	["Unload UI"] = "Đóng Hẳn Menu",
+        	["Auto Farm"] = "Tự Động Cày",
+        	["Auto Farm Boss"] = "Tự Đánh Boss",
+        	["Auto Farm Nearest"] = "Đánh Quái Gần",
+        	["Ignore Cake Prince"] = "Bỏ Qua Cake Prince",
+        	["Auto Open Holiday Gifts"] = "Tự Mở Quà Noel",
+        	["Auto Store Holiday Gifts"] = "Tự Cất Quà Noel",
+        	["Auto Collect Hourly Presents"] = "Tự Nhặt Quà Mỗi Giờ",
+        	["Auto Christmas Deliveries"] = "Tự Giao Quà Ống Khói",
+        	["Auto Christmas Gift Hunt"] = "Tự Săn Hộp Quà",
+        	["Christmas Status"] = "Trạng Thái Noel",
+        	["Fast Attack"] = "Đánh Nhanh",
+        	["Accept Quests"] = "Tự Nhận Nhiệm Vụ",
+        	["Auto Accept Quest"] = "Tự Nhận Nhiệm Vụ",
+        	["Anti AFK"] = "Chống Đứng Yên (Anti-AFK)",
+        	["Auto Load Script"] = "Tự Nạp Lại Khi Đổi Map",
+        	["Auto Hop Server"] = "Tự Đổi Server",
+        	["Anti-Ban Server Hop"] = "Đổi Server An Toàn",
+        	["Auto Collect Chest"] = "Tự Nhặt Rương",
+        	["Auto Collect Berry"] = "Tự Nhặt Quả Berry",
+        	["Auto Buy Random Fruits"] = "Tự Random Trái",
+        	["Auto Buy Legendary Sword"] = "Tự Mua Kiếm Huyền Thoại",
+        	["Auto Buy Fighting Style"] = "Tự Mua Võ",
+        	["Auto Buy Haki Recipes"] = "Tự Mua Màu Haki",
+        	["Auto Awakening"] = "Tự Thức Tỉnh Trái",
+        	["Auto CDK Fully"] = "Tự Lấy Song Kiếm CDK",
+        	["Auto Complete Trial Race"] = "Tự Làm Ải Tộc V4",
+        	["Auto Dodge Skill"] = "Tự Né Chiêu",
+        	["Auto Kill Player After Trial"] = "Tự Đánh Đối Thủ Sau Ải",
+        	["Auto Look At Moon"] = "Tự Nhìn Trăng (Mirage)",
+        	["Auto Find Mirage Island"] = "Tự Tìm Đảo Bí Ẩn",
+        	["Auto Find Kitsune Island"] = "Tự Tìm Đảo Kitsune",
+        	["Auto Find Prehistoric Island"] = "Tự Tìm Đảo Tiền Sử",
+        	["Auto Find Leviathan"] = "Tự Tìm Leviathan",
+        	["Auto Farm Leviathan"] = "Tự Săn Leviathan",
+        	["Auto Farm Sea Event"] = "Tự Cày Sự Kiện Biển",
+        	["Auto Escape Rough Sea"] = "Tự Thoát Biển Nguy Hiểm",
+        	["Aimbot Skills"] = "Aimbot Chiêu",
+        	["Aim Mode"] = "Chế Độ Aim",
+        	["AimCircle"] = "Vòng Aim",
+        	["Auto Defense"] = "Tự Cộng Phòng Thủ",
+        	["Auto Gun"] = "Tự Cộng Súng",
+        	["Auto Blox Fruit"] = "Tự Cộng Trái Ác Quỷ",
+        	["Auto Melee"] = "Tự Cộng Cận Chiến",
+        	["Auto Sword"] = "Tự Cộng Kiếm",
+        	["Remove Death & Respawn VFX"] = "Tắt Hiệu Ứng Chết/Hồi Sinh",
+        }
+
+        local function __ruazz_vi(s)
+        	if type(s) ~= "string" or s == "" then return s end
+        	local hit = __RUAZZ_VI_EXACT[s]
+        	if hit then return hit end
+        	-- Keep strings that already contain Vietnamese diacritics
+        	if s:find("[\195\196\225]") then return s end
+        	local t = s
+        	t = t:gsub("^Auto Buy ", "Tự Mua ")
+        	t = t:gsub("^Auto Collect ", "Tự Nhặt ")
+        	t = t:gsub("^Auto Farm ", "Tự Cày ")
+        	t = t:gsub("^Auto Kill ", "Tự Đánh ")
+        	t = t:gsub("^Auto Craft ", "Tự Chế ")
+        	t = t:gsub("^Auto Find ", "Tự Tìm ")
+        	t = t:gsub("^Auto Complete ", "Tự Làm ")
+        	t = t:gsub("^Auto Hop ", "Tự Đổi SV ")
+        	t = t:gsub("^Auto Open ", "Tự Mở ")
+        	t = t:gsub("^Auto Store ", "Tự Cất ")
+        	t = t:gsub("^Auto Activate ", "Tự Bật ")
+        	t = t:gsub("^Auto Upgrade ", "Tự Nâng ")
+        	t = t:gsub("^Auto Drive To ", "Tự Lái Tới ")
+        	t = t:gsub("^Auto Join ", "Tự Vào ")
+        	t = t:gsub("^Auto Choose ", "Tự Chọn ")
+        	t = t:gsub("^Auto Destroy ", "Tự Phá ")
+        	t = t:gsub("^Auto Ignite ", "Tự Thắp ")
+        	t = t:gsub("^Auto ", "Tự ")
+        	t = t:gsub("^Select ", "Chọn ")
+        	t = t:gsub("^Enable ", "Bật ")
+        	t = t:gsub("^Disable ", "Tắt ")
+        	t = t:gsub("^Remove ", "Xóa ")
+        	t = t:gsub("^Show ", "Hiện ")
+        	t = t:gsub("^Teleport To ", "Bay Tới ")
+        	t = t:gsub("^Buy ", "Mua ")
+        	t = t:gsub(" Quest$", " (NV)")
+        	t = t:gsub(" Island$", " Đảo")
+        	t = t:gsub(" Speed$", " Tốc Độ")
+        	t = t:gsub(" Range$", " Phạm Vi")
+        	t = t:gsub(" Delay$", " Độ Trễ")
+        	return t
+        end
+
         local function opts(o)
         	if type(o) == "string" then
-        		return { Name = o }
+        		return { Name = __ruazz_vi(o) }
         	end
-        	return o or {}
+        	o = o or {}
+        	if type(o.Name) == "string" then
+        		o.Name = __ruazz_vi(o.Name)
+        	end
+        	return o
         end
 
         function Library:CreateWindow(o)
@@ -100113,13 +100271,13 @@ Hub_Main = function(__up)
         			local f = new("Frame", {
         				Size = UDim2.new(1, 0, 0, height or 38),
         				BackgroundColor3 = fillAccent and accent or Theme.Element,
-        				BackgroundTransparency = fillAccent and 0.08 or 0.35,
+        				BackgroundTransparency = fillAccent and 0.06 or 0.14,
         				BorderSizePixel = 0,
         				LayoutOrder = nextOrder(),
         				Parent = parent,
         			})
-        			corner(f, 8)
-        			local s = stroke(f, fillAccent and accent or Theme.Stroke, fillAccent and 0.25 or 0.65)
+        			corner(f, 6)
+        			local s = stroke(f, fillAccent and accent or Theme.Stroke, fillAccent and 0.22 or 0.50)
         			if fillAccent then
         				A(f, "BackgroundColor3")
         				A(s, "Color")
@@ -100131,21 +100289,21 @@ Hub_Main = function(__up)
         		end
 
         		local function rowHeight(o2)
-        			return o2.Desc and (isTouchDevice and 46 or 50) or 38
+        			return o2.Desc and (isTouchDevice and 42 or 44) or 34
         		end
 
         		local function nameBlock(f, o2, default, rightInset)
         			if o2.Desc then
         				local l = label({
-        					Position = UDim2.new(0, 12, 0, 7),
-        					Size = UDim2.new(1, -rightInset, 0, 17),
+        					Position = UDim2.new(0, 10, 0, 5),
+        					Size = UDim2.new(1, -rightInset, 0, 16),
         					Text = o2.Name or default,
-        					TextSize = 13,
+        					TextSize = 12,
         					TextTruncate = Enum.TextTruncate.AtEnd,
         					Parent = f,
         				})
         				label({
-        					Position = UDim2.new(0, 12, 0, 26),
+        					Position = UDim2.new(0, 10, 0, 22),
         					Size = UDim2.new(1, -rightInset, 0, 14),
         					Name = "Description",
         					Text = o2.Desc,
@@ -100224,10 +100382,10 @@ Hub_Main = function(__up)
         				LayoutOrder = nextOrder(),
         				Parent = sectionParent,
         			})
-        			corner(card, 10)
-        			stroke(card, Theme.Stroke, 0.35)
-        			pad(card, isTouchDevice and 8 or 10, isTouchDevice and 8 or 10, isTouchDevice and 8 or 10, isTouchDevice and 8 or 10)
-        			new("UIListLayout", { Padding = UDim.new(0, isTouchDevice and 4 or 6), SortOrder = Enum.SortOrder.LayoutOrder, Parent = card })
+        			corner(card, 8)
+        			stroke(card, Theme.Stroke, 0.30)
+        			pad(card, 8, 7, 8, 7)
+        			new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder, Parent = card })
         			local head = new("Frame", {
         				Size = UDim2.new(1, 0, 0, 18),
         				BackgroundTransparency = 1,
@@ -100735,7 +100893,7 @@ Hub_Main = function(__up)
         				BorderSizePixel = 0,
         				ClearTextOnFocus = false,
         				Text = o2.Default or "",
-        				PlaceholderText = o2.Placeholder or "type here",
+        				PlaceholderText = o2.Placeholder or "nhập tại đây",
         				PlaceholderColor3 = Theme.SubText,
         				Font = Theme.Font,
         				TextSize = 12,
@@ -101107,7 +101265,7 @@ Hub_Main = function(__up)
         		Name = "FunctionSearch", Position = UDim2.new(1, -190, 0.5, -13),
         		Size = UDim2.fromOffset(140, 26), BackgroundColor3 = Theme.Element,
         		BorderSizePixel = 0, ClearTextOnFocus = false, Text = "",
-        		PlaceholderText = "Search functions...", PlaceholderColor3 = Theme.SubText,
+        		PlaceholderText = "Tìm nhanh chức năng...", PlaceholderColor3 = Theme.SubText,
         		Font = Theme.Font, TextSize = 12, TextColor3 = Theme.Text, Parent = topbar,
         	})
         	corner(searchBox, 6)
@@ -101121,7 +101279,7 @@ Hub_Main = function(__up)
         	pad(searchPanel, 8, 8, 8, 8)
         	new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, Parent = searchPanel })
         	local emptySearch = label({
-        		Text = "No matching functions", Size = UDim2.new(1, 0, 0, 32),
+        		Text = "Không tìm thấy chức năng", Size = UDim2.new(1, 0, 0, 32),
         		TextColor3 = Theme.SubText, ZIndex = 4, Parent = searchPanel,
         	})
         	local searchRows = {}
@@ -101203,14 +101361,14 @@ Hub_Main = function(__up)
         			Default = toggleKey,
         			Changed = function(key)
         				Window:SetToggleKey(key)
-        				Window:Notify({ Title = "Keybind", Content = "Menu key is now " .. key.Name, Duration = 2.5 })
+        				Window:Notify({ Title = "Phím Tắt", Content = "Phím bật/tắt menu: " .. key.Name, Duration = 2.5 })
         			end,
         		})
 
         		local fxs = tab:Section("Effects")
         		fxs:Toggle({
         			Name = "Enable Effects",
-        			Desc = isTouchDevice and "Off on mobile to avoid lag" or "Ambient background particles",
+        			Desc = isTouchDevice and "Tắt sẵn trên mobile để đỡ lag" or "Hạt hiệu ứng chạy nền",
         			Default = Window.EffectsEnabled,
         			Callback = function(v)
         				Window:SetEffectsEnabled(v)
@@ -101263,13 +101421,13 @@ Hub_Main = function(__up)
         			Name = "Reset Particle Color",
         			Callback = function()
         				Window:SetEffectColor(nil)
-        				Window:Notify({ Title = "Effects", Content = "Color reset to the effect default", Duration = 2.5 })
+        				Window:Notify({ Title = "Hiệu Ứng", Content = "Đã đặt lại màu mặc định", Duration = 2.5 })
         			end,
         		})
         		local menu = tab:Section("Menu")
         		menu:Button({
         			Name = "Unload UI",
-        			Desc = "Completely removes the menu from the game",
+        			Desc = "Xóa hoàn toàn menu khỏi game",
         			Callback = function()
         				Window:Destroy()
         			end,
@@ -101834,8 +101992,8 @@ Hub_Main = function(__up)
         _R[515], _R[516] = _R[515].CreateWindow, _R[515]
         _R[517] = {
             Name = "Ruazz Hub",
-            Subtitle = "Blox Fruits",
-            Theme = "Ice",
+            Subtitle = "Blox Fruits • TV",
+            Theme = "Crimson",
         }
         _R[522] = Enum.KeyCode["LeftControl"]
         _R[517].ToggleKey = _R[522]
