@@ -99291,10 +99291,12 @@ Hub_Main = function(__up)
         	corner(holder, 14)
         	local holderStroke = stroke(holder, Color3.fromRGB(96, 244, 255), 0.08, 1.6)
 
-        	-- Nền kính đại dương trong suốt sạch gọn (hỗ trợ gắn RUAZZ_BG_ASSET nếu có)
+        	-- Nền Cảng Biển PlayTogether chuyển động bồng bềnh + đốm sáng biển phát quang (tự nghỉ khi ẩn menu)
         	local bgImg = new("ImageLabel", {
         		Name = "MenuBg",
-        		Size = UDim2.fromScale(1, 1),
+        		AnchorPoint = Vector2.new(0.5, 0.5),
+        		Position = UDim2.fromScale(0.5, 0.5),
+        		Size = UDim2.new(1.07, 0, 1.07, 0),
         		BackgroundTransparency = 1,
         		Image = (type(RUAZZ_BG) == "string" and RUAZZ_BG ~= "") and RUAZZ_BG or ((type(RUAZZ_BG_ASSET) == "string" and RUAZZ_BG_ASSET ~= "") and RUAZZ_BG_ASSET or ""),
         		ImageTransparency = 0,
@@ -99303,6 +99305,81 @@ Hub_Main = function(__up)
         		Parent = holder,
         	})
         	corner(bgImg, 14)
+
+        	local bgMotionLayer = new("Frame", {
+        		Name = "BgMotionLayer",
+        		Size = UDim2.fromScale(1, 1),
+        		BackgroundTransparency = 1,
+        		ClipsDescendants = true,
+        		ZIndex = 2,
+        		Parent = holder,
+        	})
+        	corner(bgMotionLayer, 14)
+        	local bgSparkles = {}
+        	for si = 1, 14 do
+        		local sz = (si % 3 == 0) and 4 or 3
+        		local sp = new("Frame", {
+        			AnchorPoint = Vector2.new(0.5, 0.5),
+        			Position = UDim2.fromScale(math.random(), math.random()),
+        			Size = UDim2.fromOffset(sz, sz),
+        			BackgroundColor3 = (si % 2 == 0) and Color3.fromRGB(130, 252, 244) or Color3.fromRGB(255, 236, 168),
+        			BackgroundTransparency = 0.45,
+        			BorderSizePixel = 0,
+        			ZIndex = 2,
+        			Parent = bgMotionLayer,
+        		})
+        		corner(sp, 99)
+        		bgSparkles[si] = {
+        			inst = sp,
+        			x = math.random(),
+        			y = math.random(),
+        			vy = 0.025 + math.random() * 0.04,
+        			phase = math.random() * math.pi * 2,
+        		}
+        	end
+        	local bgWaves = {}
+        	for wi = 1, 2 do
+        		local wv = new("Frame", {
+        			AnchorPoint = Vector2.new(0.5, 0.5),
+        			Position = UDim2.fromScale(0.5, 0.64 + wi * 0.13),
+        			Size = UDim2.new(0.42 - wi * 0.08, 0, 0, 3),
+        			BackgroundColor3 = Color3.fromRGB(168, 252, 255),
+        			BackgroundTransparency = 0.72,
+        			BorderSizePixel = 0,
+        			ZIndex = 2,
+        			Parent = bgMotionLayer,
+        		})
+        		corner(wv, 99)
+        		bgWaves[wi] = wv
+        	end
+        	local bgAnimT = 0
+        	local RunServiceBg = game:GetService("RunService")
+        	connect(RunServiceBg.RenderStepped, function(dt)
+        		if not Window.Alive or not Window.Open or not holder.Visible then return end
+        		dt = math.min(0.05, dt or 0.016)
+        		bgAnimT = bgAnimT + dt
+        		-- Ảnh nền cảng biển bồng bềnh nhẹ theo sóng
+        		local ox = math.sin(bgAnimT * 0.55) * 11
+        		local oy = math.cos(bgAnimT * 0.42) * 5
+        		bgImg.Position = UDim2.new(0.5, ox, 0.5, oy)
+        		-- Dải sóng ánh sáng trôi nhẹ trên mặt biển
+        		for wi, wv in ipairs(bgWaves) do
+        			local wx = 0.5 + math.sin(bgAnimT * (0.45 + wi * 0.18) + wi * 1.7) * 0.24
+        			wv.Position = UDim2.fromScale(wx, 0.64 + wi * 0.13 + math.sin(bgAnimT * 1.1 + wi) * 0.012)
+        			wv.BackgroundTransparency = 0.66 + 0.22 * (0.5 + 0.5 * math.sin(bgAnimT * 1.8 + wi))
+        		end
+        		-- Đốm sáng phát quang bay lên lấp lánh
+        		for _, sp in ipairs(bgSparkles) do
+        			sp.y = sp.y - sp.vy * dt
+        			if sp.y < -0.05 then
+        				sp.y = 1.05
+        				sp.x = math.random()
+        			end
+        			local sx = sp.x + math.sin(bgAnimT * 1.2 + sp.phase) * 0.025
+        			sp.inst.Position = UDim2.fromScale(sx, sp.y)
+        			sp.inst.BackgroundTransparency = 0.30 + 0.55 * (0.5 + 0.5 * math.sin(bgAnimT * 2.6 + sp.phase))
+        		end
+        	end)
 
         	-- Lớp phủ tối nhẹ để chữ vẫn đọc rõ trên nền biển
         	local bgDim = new("Frame", {
