@@ -99273,7 +99273,7 @@ Hub_Main = function(__up)
         		savedScale = ok and tonumber(savedScale)
         		if savedScale and savedScale > 0 and savedScale < math.huge then preferredScale = savedScale end
         	end
-        	local sidebarW = 162
+        	local sidebarW = 140
         	local fabSize = 44
 
         	local holder = new("Frame", {
@@ -99612,7 +99612,9 @@ Hub_Main = function(__up)
         	local topbar = new("Frame", {
         		Name = "Topbar",
         		Size = UDim2.new(1, 0, 0, 46),
-        		BackgroundTransparency = 1,
+        		BackgroundColor3 = Color3.fromRGB(8, 38, 68),
+        		BackgroundTransparency = 0.44,
+        		BorderSizePixel = 0,
         		Parent = body,
         	})
 
@@ -99736,20 +99738,20 @@ Hub_Main = function(__up)
         	})
 
         	local sidebar = new("Frame", {
-        		Name = "TopTabBar",
+        		Name = "Sidebar",
         		Position = UDim2.new(0, 0, 0, 47),
-        		Size = UDim2.new(1, 0, 0, 40),
-        		BackgroundColor3 = Theme.Sidebar,
+        		Size = UDim2.new(0, sidebarW, 1, -71),
+        		BackgroundColor3 = Color3.fromRGB(6, 28, 54),
         		BackgroundTransparency = 0.42,
         		BorderSizePixel = 0,
         		ClipsDescendants = true,
         		Parent = body,
         	})
         	new("Frame", {
-        		Position = UDim2.new(0, 0, 0, 87),
-        		Size = UDim2.new(1, 0, 0, 1),
-        		BackgroundColor3 = Theme.Stroke,
-        		BackgroundTransparency = 0.30,
+        		Position = UDim2.new(0, sidebarW, 0, 47),
+        		Size = UDim2.new(0, 1, 1, -71),
+        		BackgroundColor3 = Color3.fromRGB(118, 236, 255),
+        		BackgroundTransparency = 0.35,
         		BorderSizePixel = 0,
         		Parent = body,
         	})
@@ -99758,17 +99760,17 @@ Hub_Main = function(__up)
         		Size = UDim2.new(1, 0, 1, 0),
         		BackgroundTransparency = 1,
         		BorderSizePixel = 0,
-        		ScrollBarThickness = 0,
+        		ScrollBarThickness = 2,
+        		ScrollBarImageTransparency = 0.5,
         		CanvasSize = UDim2.new(),
-        		AutomaticCanvasSize = Enum.AutomaticSize.X,
-        		ScrollingDirection = Enum.ScrollingDirection.X,
+        		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+        		ScrollingDirection = Enum.ScrollingDirection.Y,
         		Parent = sidebar,
         	})
-        	pad(tabScroll, 8, 5, 8, 5)
+        	pad(tabScroll, 6, 8, 6, 8)
         	new("UIListLayout", {
-        		FillDirection = Enum.FillDirection.Horizontal,
-        		VerticalAlignment = Enum.VerticalAlignment.Center,
-        		Padding = UDim.new(0, 6),
+        		FillDirection = Enum.FillDirection.Vertical,
+        		Padding = UDim.new(0, 4),
         		SortOrder = Enum.SortOrder.LayoutOrder,
         		Parent = tabScroll,
         	})
@@ -99785,14 +99787,14 @@ Hub_Main = function(__up)
         		AnchorPoint = Vector2.new(0, 1),
         		Position = UDim2.new(0, 0, 1, 0),
         		Size = UDim2.new(1, 0, 0, 24),
-        		BackgroundColor3 = Theme.Sidebar,
-        		BackgroundTransparency = 0.42,
+        		BackgroundColor3 = Color3.fromRGB(5, 22, 44),
+        		BackgroundTransparency = 0.40,
         		BorderSizePixel = 0,
         		Parent = body,
         	})
         	new("Frame", {
         		Size = UDim2.new(1, 0, 0, 1),
-        		BackgroundColor3 = Theme.Stroke,
+        		BackgroundColor3 = Color3.fromRGB(118, 236, 255),
         		BackgroundTransparency = 0.40,
         		BorderSizePixel = 0,
         		Parent = footerBar,
@@ -99820,7 +99822,7 @@ Hub_Main = function(__up)
         		AnchorPoint = Vector2.new(1, 0),
         		Position = UDim2.new(1, -10, 0, 0),
         		Size = UDim2.new(0.45, -10, 1, 0),
-        		Text = isTouchDevice and "Vuốt thanh tab ở trên để đổi mục" or ("Phím bật/tắt: " .. toggleKey.Name),
+        		Text = isTouchDevice and "Vuốt danh mục bên trái" or ("Phím bật/tắt: " .. toggleKey.Name),
         		TextSize = 10,
         		TextColor3 = Theme.SubText,
         		TextTransparency = 0,
@@ -99830,8 +99832,8 @@ Hub_Main = function(__up)
 
         	local content = new("Frame", {
         		Name = "Content",
-        		Position = UDim2.new(0, 0, 0, 88),
-        		Size = UDim2.new(1, 0, 1, -112),
+        		Position = UDim2.new(0, sidebarW + 1, 0, 47),
+        		Size = UDim2.new(1, -(sidebarW + 1), 1, -71),
         		BackgroundTransparency = 1,
         		ClipsDescendants = true,
         		Parent = body,
@@ -100520,18 +100522,10 @@ Hub_Main = function(__up)
         		function api:Section(arg)
         			local o2 = opts(arg)
         			local targetCol = sectionParent
-        			if api.ColLeft and api.ColRight then
-        				local grp = api._group or api
-        				grp._secCount = (grp._secCount or 0) + 1
-        				if grp._secCount == 1 then
-        					api.ColLeft.Size = UDim2.new(1, 0, 0, 0)
-        					api.ColRight.Visible = false
-        					targetCol = api.ColLeft
-        				else
-        					api.ColLeft.Size = UDim2.new(0.5, -4, 0, 0)
-        					api.ColRight.Visible = true
-        					targetCol = (grp._secCount % 2 == 1) and api.ColLeft or api.ColRight
-        				end
+        			if api.ColLeft then
+        				api.ColLeft.Size = UDim2.new(1, 0, 0, 0)
+        				if api.ColRight then api.ColRight.Visible = false end
+        				targetCol = api.ColLeft
         			end
         			local card = new("Frame", {
         				Size = UDim2.new(1, 0, 0, 0),
@@ -101305,14 +101299,14 @@ Hub_Main = function(__up)
         	end
 
         	local function styleTab(t, on)
-        		tween(t.TabButton, 0.16, { BackgroundTransparency = on and 0.18 or 1 })
-        		tween(t.NameLabel, 0.16, { TextColor3 = on and Theme.Text or Theme.SubText })
-        		tween(t.IconLabel, 0.16, { ImageColor3 = on and accent or Theme.SubText })
+        		tween(t.TabButton, 0.16, { BackgroundColor3 = on and Color3.fromRGB(22, 164, 206) or Color3.fromRGB(16, 92, 140), BackgroundTransparency = on and 0.24 or 1 })
+        		tween(t.NameLabel, 0.16, { TextColor3 = on and Color3.fromRGB(248, 254, 255) or Theme.SubText })
+        		tween(t.IconLabel, 0.16, { ImageColor3 = on and Color3.fromRGB(88, 252, 236) or Theme.SubText })
         		if t.Underline then
         			tween(t.Underline, 0.18, { BackgroundTransparency = on and 0 or 1 })
         		end
         		if t.TabStroke then
-        			tween(t.TabStroke, 0.16, { Transparency = on and 0.35 or 1 })
+        			tween(t.TabStroke, 0.16, { Transparency = on and 0.25 or 1 })
         		end
         	end
 
@@ -101339,11 +101333,9 @@ Hub_Main = function(__up)
         		end
         		local index = #Window.Tabs + 1
         		local tab = { Index = index }
-        		local btnW = math.max(76, math.ceil(textWidth(tabText, 12, Theme.FontBold)) + 36)
-
         		local btn = new("TextButton", {
-        			Size = UDim2.fromOffset(btnW, 30),
-        			BackgroundColor3 = Theme.Element,
+        			Size = UDim2.new(1, 0, 0, 32),
+        			BackgroundColor3 = Color3.fromRGB(16, 92, 140),
         			BackgroundTransparency = 1,
         			AutoButtonColor = false,
         			Text = "",
@@ -101352,11 +101344,11 @@ Hub_Main = function(__up)
         			Parent = tabScroll,
         		})
         		corner(btn, 9)
-        		local tabStroke = stroke(btn, Theme.Stroke, 1)
+        		local tabStroke = stroke(btn, Color3.fromRGB(128, 236, 255), 1)
         		local iconAsset = TabIcons[o2.Icon] or o2.Icon
         		local icon = new("ImageLabel", {
-        			Position = UDim2.new(0, 8, 0.5, -7),
-        			Size = UDim2.fromOffset(14, 14),
+        			Position = UDim2.new(0, 11, 0.5, -8),
+        			Size = UDim2.fromOffset(16, 16),
         			BackgroundTransparency = 1,
         			Image = iconAsset or "rbxassetid://88105946054940",
         			ImageColor3 = Theme.SubText,
@@ -101364,8 +101356,8 @@ Hub_Main = function(__up)
         		})
 
         		local nameLabel = label({
-        			Position = UDim2.new(0, 26, 0, 0),
-        			Size = UDim2.new(1, -32, 1, 0),
+        			Position = UDim2.new(0, 32, 0, 0),
+        			Size = UDim2.new(1, -36, 1, 0),
         			Text = tabText,
         			Font = Theme.FontBold,
         			TextSize = 12,
@@ -101375,10 +101367,10 @@ Hub_Main = function(__up)
         		})
 
         		local underline = new("Frame", {
-        			AnchorPoint = Vector2.new(0.5, 1),
-        			Position = UDim2.new(0.5, 0, 1, 0),
-        			Size = UDim2.new(0.72, 0, 0, 2),
-        			BackgroundColor3 = accent,
+        			AnchorPoint = Vector2.new(0, 0.5),
+        			Position = UDim2.new(0, 3, 0.5, 0),
+        			Size = UDim2.new(0, 3, 0.58, 0),
+        			BackgroundColor3 = Color3.fromRGB(88, 252, 236),
         			BackgroundTransparency = 1,
         			BorderSizePixel = 0,
         			Parent = btn,
