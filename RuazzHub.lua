@@ -99617,20 +99617,19 @@ Hub_Main = function(__up)
         	})
 
         	local logo = new("Frame", {
-        		Position = UDim2.new(0, 14, 0.5, -12),
-        		Size = UDim2.fromOffset(24, 24),
-        		BackgroundColor3 = accent,
+        		Position = UDim2.new(0, 10, 0.5, -15),
+        		Size = UDim2.fromOffset(30, 30),
+        		BackgroundTransparency = 1,
         		BorderSizePixel = 0,
         		Parent = topbar,
         	})
-        	A(logo, "BackgroundColor3")
-        	corner(logo, 999)
-        	corner(new("ImageLabel", {
+        	local headerLogoImg = new("ImageLabel", {
         		Size = UDim2.fromScale(1, 1),
         		BackgroundTransparency = 1,
+        		ScaleType = Enum.ScaleType.Fit,
         		Image = RUAZZ_LOGO,
         		Parent = logo,
-        	}), 999)
+        	})
 
         	local titleRow = new("Frame", {
         		Position = UDim2.new(0, 48, 0, 0),
@@ -100143,38 +100142,109 @@ Hub_Main = function(__up)
         	end
 
         	local fabHome = o.ButtonPosition or UDim2.new(0, 38, 0.45, 0)
+        	fabSize = isTouchDevice and 60 or 64
         	local fab = new("TextButton", {
         		Name = "OpenButton",
         		AnchorPoint = Vector2.new(0.5, 0.5),
         		Position = fabHome,
         		Size = UDim2.fromOffset(0, 0),
-        		BackgroundColor3 = Theme.Surface,
-        		BackgroundTransparency = 0.04,
+        		BackgroundTransparency = 1,
         		AutoButtonColor = false,
         		Text = "",
         		ZIndex = 10,
         		Visible = false,
         		Parent = gui,
         	})
-        	corner(fab, 999)
-        	local fabStroke = stroke(fab, Color3.new(1, 1, 1), 0, 1.5)
-        	corner(new("ImageLabel", {
+        	local fabStroke = stroke(fab, Color3.new(1, 1, 1), 1, 0)
+        	local fabRimLayers = {}
+        	local rimColors = {
+        		Color3.fromRGB(22, 92, 74),
+        		Color3.fromRGB(36, 148, 112),
+        		Color3.fromRGB(58, 212, 160),
+        		Color3.fromRGB(110, 245, 210),
+        		Color3.fromRGB(245, 200, 96),
+        	}
+        	for idx = 1, #rimColors do
+        		fabRimLayers[idx] = new("ImageLabel", {
+        			AnchorPoint = Vector2.new(0.5, 0.5),
+        			Position = UDim2.fromScale(0.5, 0.5),
+        			Size = UDim2.fromScale(1, 1),
+        			BackgroundTransparency = 1,
+        			ScaleType = Enum.ScaleType.Fit,
+        			Image = RUAZZ_LOGO,
+        			ImageColor3 = rimColors[idx],
+        			ImageTransparency = 0.15,
+        			ZIndex = 10 + idx,
+        			Parent = fab,
+        		})
+        	end
+        	local fabFront = new("ImageLabel", {
+        		AnchorPoint = Vector2.new(0.5, 0.5),
+        		Position = UDim2.fromScale(0.5, 0.5),
         		Size = UDim2.fromScale(1, 1),
         		BackgroundTransparency = 1,
+        		ScaleType = Enum.ScaleType.Fit,
         		Image = RUAZZ_LOGO,
+        		ZIndex = 18,
         		Parent = fab,
-        	}), 999)
+        	})
 
-        	if not isTouchDevice then
-        		fab.MouseEnter:Connect(function()
-        			tween(fabStroke, 0.15, { Color = Color3.new(1, 1, 1), Transparency = 0 })
-        			tween(fab, 0.15, { BackgroundColor3 = Theme.Element })
+        	-- Tải & gắn logo Rùa 3D tách nền trong suốt
+        	task.spawn(function()
+        		pcall(function()
+        			local getAsset = getcustomasset or getsynasset or getasset
+        			if type(getAsset) ~= "function" or type(writefile) ~= "function" then return end
+        			if type(isfolder) == "function" and type(makefolder) == "function" then
+        				if not isfolder("RuazzHub") then makefolder("RuazzHub") end
+        			end
+        			local tFile = "RuazzHub/turtle_3d_v1.png"
+        			if type(isfile) ~= "function" or not isfile(tFile) then
+        				local raw = game:HttpGet("https://raw.githubusercontent.com/pxuan9002-creator/ruangao-update/main/ruazz_turtle_3d.png")
+        				if type(raw) == "string" and #raw > 1000 then
+        					writefile(tFile, raw)
+        				end
+        			end
+        			if type(isfile) == "function" and isfile(tFile) then
+        				local asset = getAsset(tFile)
+        				if type(asset) == "string" and #asset > 0 then
+        					if headerLogoImg and headerLogoImg.Parent then headerLogoImg.Image = asset end
+        					if fabFront and fabFront.Parent then fabFront.Image = asset end
+        					for _, rl in ipairs(fabRimLayers) do
+        						if rl and rl.Parent then rl.Image = asset end
+        					end
+        				end
+        			end
         		end)
-        		fab.MouseLeave:Connect(function()
-        			tween(fabStroke, 0.18, { Color = Color3.new(1, 1, 1), Transparency = 0 })
-        			tween(fab, 0.18, { BackgroundColor3 = Theme.Surface })
-        		end)
-        	end
+        	end)
+
+        	-- Hiệu ứng xoay 3D trục Y mượt 60 FPS (có độ dày cạnh nổi ánh kim)
+        	local spinAngle = 0
+        	local RunService3D = game:GetService("RunService")
+        	connect(RunService3D.RenderStepped, function(dt)
+        		if not Window.Alive or not fab or not fab.Parent or not fab.Visible then return end
+        		spinAngle = (spinAngle + (dt or 0.016) * 2.4) % (math.pi * 2)
+        		local c = math.cos(spinAngle)
+        		local sn = math.sin(spinAngle)
+        		local sx = math.max(0.10, math.abs(c))
+        		local tilt = sn * 5
+        		local bobY = math.sin(spinAngle * 2) * 2
+        		local shade = 0.76 + 0.24 * sx
+        		fabFront.Size = UDim2.fromScale(sx, 1)
+        		fabFront.Position = UDim2.new(0.5, 0, 0.5, bobY)
+        		fabFront.Rotation = tilt
+        		fabFront.ImageColor3 = Color3.new(shade, shade, shade)
+        		local depthMax = 5.5
+        		local dir = (sn >= 0) and -1 or 1
+        		local sideAmt = math.abs(sn)
+        		for idx, rl in ipairs(fabRimLayers) do
+        			local frac = (#fabRimLayers - idx + 1) / #fabRimLayers
+        			local dx = dir * sideAmt * depthMax * frac
+        			rl.Size = UDim2.fromScale(math.max(0.12, sx + sideAmt * 0.05), 1)
+        			rl.Position = UDim2.new(0.5, dx, 0.5, bobY)
+        			rl.Rotation = tilt
+        			rl.ImageTransparency = 0.12 + (1 - sideAmt) * 0.78
+        		end
+        	end)
 
         	local function clampFab(pos)
         		local vp = gui.AbsoluteSize
