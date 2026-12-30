@@ -99272,6 +99272,50 @@ Hub_Main = function(__up)
         	corner(holder, 12)
         	local holderStroke = stroke(holder, Theme.Stroke, 0.15, 1)
 
+        	local bgImg = new("ImageLabel", {
+        		Name = "PlayTogetherBg",
+        		Size = UDim2.fromScale(1, 1),
+        		BackgroundTransparency = 1,
+        		Image = "",
+        		ImageTransparency = 0.14,
+        		ScaleType = Enum.ScaleType.Crop,
+        		ZIndex = 0,
+        		Parent = holder,
+        	})
+        	corner(bgImg, 12)
+        	local bgScrim = new("Frame", {
+        		Name = "GlassScrim",
+        		Size = UDim2.fromScale(1, 1),
+        		BackgroundColor3 = Color3.fromRGB(5, 22, 44),
+        		BackgroundTransparency = 0.48,
+        		BorderSizePixel = 0,
+        		ZIndex = 1,
+        		Parent = holder,
+        	})
+        	corner(bgScrim, 12)
+        	task.spawn(function()
+        		pcall(function()
+        			local getAsset = getcustomasset or getsynasset or getasset
+        			if type(getAsset) ~= "function" or type(writefile) ~= "function" then return end
+        			if type(isfolder) == "function" and type(makefolder) == "function" then
+        				if not isfolder("RuazzHub") then makefolder("RuazzHub") end
+        			end
+        			local bgFile = "RuazzHub/play_bg.jpg"
+        			if type(isfile) ~= "function" or not isfile(bgFile) then
+        				local raw = game:HttpGet("https://raw.githubusercontent.com/pxuan9002-creator/ruangao-update/main/ruazz_bg.jpg")
+        				if type(raw) == "string" and #raw > 1000 then
+        					writefile(bgFile, raw)
+        				end
+        			end
+        			if type(isfile) == "function" and isfile(bgFile) then
+        				local asset = getAsset(bgFile)
+        				if type(asset) == "string" and #asset > 0 and bgImg and bgImg.Parent then
+        					bgImg.Image = asset
+        				end
+        			end
+        		end)
+        	end)
+
         	local body = new("Frame", {
         		Name = "Body",
         		AnchorPoint = Vector2.new(0.5, 0.5),
@@ -99279,6 +99323,7 @@ Hub_Main = function(__up)
         		Size = UDim2.fromScale(1, 1),
         		BackgroundTransparency = 1,
         		BorderSizePixel = 0,
+        		ZIndex = 2,
         		Parent = holder,
         	})
 
