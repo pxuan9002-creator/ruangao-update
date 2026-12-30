@@ -100388,7 +100388,7 @@ Hub_Main = function(__up)
         				A(f, "BackgroundColor3")
         				A(s, "Color")
         			end
-        			if searchName then
+        			if searchName and (not scroller or not scroller:GetAttribute("RuazzHiddenTab")) then
         				table.insert(searchEntries, { Name = searchName, Query = string.lower(searchName), Frame = f, Page = scroller })
         			end
         			return f, s
@@ -100481,15 +100481,16 @@ Hub_Main = function(__up)
         			local o2 = opts(arg)
         			local targetCol = sectionParent
         			if api.ColLeft and api.ColRight then
-        				api._secCount = (api._secCount or 0) + 1
-        				if api._secCount == 1 then
+        				local grp = api._group or api
+        				grp._secCount = (grp._secCount or 0) + 1
+        				if grp._secCount == 1 then
         					api.ColLeft.Size = UDim2.new(1, 0, 0, 0)
         					api.ColRight.Visible = false
         					targetCol = api.ColLeft
         				else
         					api.ColLeft.Size = UDim2.new(0.5, -4, 0, 0)
         					api.ColRight.Visible = true
-        					targetCol = (api._secCount % 2 == 1) and api.ColLeft or api.ColRight
+        					targetCol = (grp._secCount % 2 == 1) and api.ColLeft or api.ColRight
         				end
         			end
         			local card = new("Frame", {
@@ -101275,11 +101276,41 @@ Hub_Main = function(__up)
         		end
         	end
 
+        	local __RUAZZ_HIDE_WEBHOOK = true
+        	local __RUAZZ_TAB_MERGE = {
+        		["ESP"] = "Chung",
+        		["Dịch Chuyển"] = "Chung",
+        		["Chỉ Số"] = "Chung",
+        		["Đổi SV"] = "Chung",
+        		["Cày Cấp"] = "Auto Farm",
+        		["Cấp 3000"] = "Auto Farm",
+        		["NV & Đồ"] = "Auto Farm",
+        		["Nâng Tộc"] = "Nâng Tộc",
+        		["Draco"] = "Nâng Tộc",
+        		["Cài Đặt"] = "Cài Đặt",
+        		["Giao Diện"] = "Cài Đặt",
+        	}
+        	local __RUAZZ_GROUP_TABS = {}
+
         	function Window:AddTab(arg)
         		local o2 = opts(arg)
+        		local rawName = o2.Name or "Tab"
+        		if __RUAZZ_HIDE_WEBHOOK and (rawName == "Webhook" or rawName == "Discord Webhook") then
+        			local hPage = new("ScrollingFrame", { Name = rawName, Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Visible = false, Parent = content })
+        			hPage:SetAttribute("RuazzHiddenTab", true)
+        			local hTab = { Page = hPage }
+        			attach(hTab, hPage, hPage)
+        			return hTab
+        		end
+        		local tabText = __RUAZZ_TAB_MERGE[rawName] or rawName
+        		if __RUAZZ_GROUP_TABS[tabText] then
+        			local gTab = __RUAZZ_GROUP_TABS[tabText]
+        			local proxy = { Page = gTab.Page, ColLeft = gTab.ColLeft, ColRight = gTab.ColRight, _group = gTab }
+        			attach(proxy, gTab.ColLeft, gTab.Page)
+        			return proxy
+        		end
         		local index = #Window.Tabs + 1
         		local tab = { Index = index }
-        		local tabText = o2.Name or "Tab"
         		local btnW = math.max(76, math.ceil(textWidth(tabText, 12, Theme.FontBold)) + 36)
 
         		local btn = new("TextButton", {
@@ -101402,6 +101433,7 @@ Hub_Main = function(__up)
         			end
         		end)
 
+        		__RUAZZ_GROUP_TABS[tabText] = tab
         		table.insert(Window.Tabs, tab)
         		if index == 1 then
         			Window:SelectTab(tab)
