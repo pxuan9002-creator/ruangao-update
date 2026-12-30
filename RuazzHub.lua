@@ -786,58 +786,109 @@ Plain_Inv_HasItem = function(S)
 end
 
 Plain_Perf_LowCpuMode = function()
-    local S,k=true,workspace
-    local b,P=game:GetService("Lighting"),k.Terrain
-    P.WaterWaveSize=0
-    P.WaterWaveSpeed=0
-    P.WaterReflectance=0
-    P.WaterTransparency=0
-    b.GlobalShadows=false
-    b.Brightness=0
-    settings().Rendering.QualityLevel="Level01"
-    local function k(P)if P:IsA("BasePart")and not P:IsA("Terrain") then
-        P.Material="Plastic"
-        P.Reflectance=0
-        if P:IsA("MeshPart") then
-            P.TextureID=""
+    local ws = workspace
+    local lt = game:GetService("Lighting")
+    local tr = ws:FindFirstChildOfClass("Terrain")
+    pcall(function()
+        if tr then
+            tr.WaterWaveSize = 0
+            tr.WaterWaveSpeed = 0
+            tr.WaterReflectance = 0
+            tr.WaterTransparency = 0
+            if type(sethiddenproperty) == "function" then
+                pcall(sethiddenproperty, tr, "Decoration", false)
+            end
+            for _, c in ipairs(tr:GetChildren()) do
+                if c:IsA("Clouds") then pcall(function() c:Destroy() end) end
+            end
         end
-    elseif S and(P:IsA("Decal")or P:IsA("Texture")) then
-        P.Transparency=1
-    elseif P:IsA("ParticleEmitter") then
-        P.Lifetime=NumberRange.new(0)
-        P.Rate=0
-        P:Clear()
-    elseif P:IsA("Beam")or P:IsA("Trail") then
-        P.Transparency=NumberSequence.new(1)
-        if P:IsA("Trail") then
-            P.Lifetime=0
-            P:Clear()
+        lt.GlobalShadows = false
+        lt.FogEnd = 9e9
+        lt.FogStart = 9e9
+        lt.Brightness = 1
+        lt.EnvironmentDiffuseScale = 0
+        lt.EnvironmentSpecularScale = 0
+        lt.ShadowSoftness = 0
+        if type(sethiddenproperty) == "function" then
+            pcall(sethiddenproperty, lt, "Technology", Enum.Technology.Compatibility)
         end
-    elseif P:IsA("Explosion") then
-        P.BlastPressure=1
-        P.BlastRadius=1
-    elseif P:IsA("Fire") then
-        P.Enabled=false
-    elseif P:IsA("SpotLight") then
-        P.Enabled=false
-    elseif P:IsA("Smoke") then
-        P.Enabled=false
-    elseif P:IsA("Sparkles") then
-        P.Enabled=false
+        for _, c in ipairs(lt:GetChildren()) do
+            if c:IsA("PostEffect") or c:IsA("Atmosphere") or c:IsA("Sky") or c:IsA("Clouds") then
+                pcall(function()
+                    if c:IsA("PostEffect") then c.Enabled = false end
+                    c:Destroy()
+                end)
+            end
+        end
+        pcall(function() settings().Rendering.QualityLevel = Enum.QualityLevel.Level01 end)
+        pcall(function() settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Level04 end)
+        pcall(function() settings().Physics.PhysicsEnvironmentalThrottle = Enum.EnviromentalPhysicsThrottle.Skip end)
+    end)
+
+    local mapFolder = ws:FindFirstChild("Map")
+    local decorKeywords = { "tree", "leaf", "leaves", "bush", "grass", "flower", "foliage", "pebble", "cloud", "waterfall", "splash", "mist", "fog", "vfx", "fx", "debris", "decor", "plant", "vine", "fern" }
+    local keepKeywords = { "portal", "door", "chest", "fruit", "spawn", "quest", "chimney", "gift", "torch", "lever", "button", "npc", "boat", "ship", "pedestal", "shrine", "temple", "egg", "volcano", "gear", "mirage" }
+
+    local function isDecorInMap(obj)
+        if not mapFolder or not obj:IsDescendantOf(mapFolder) then return false end
+        local n = string.lower(obj.Name)
+        for _, k in ipairs(keepKeywords) do
+            if n:find(k, 1, true) then return false end
+        end
+        if obj:FindFirstChildOfClass("ClickDetector") or obj:FindFirstChildOfClass("ProximityPrompt") or obj:FindFirstChildOfClass("Seat") then
+            return false
+        end
+        for _, k in ipairs(decorKeywords) do
+            if n:find(k, 1, true) then return true end
+        end
+        return false
     end
+
+    local function stripObj(obj)
+        if not obj or not obj.Parent then return end
+        if obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Beam") or obj:IsA("Fire") or obj:IsA("Smoke") or obj:IsA("Sparkles") or obj:IsA("PointLight") or obj:IsA("SpotLight") or obj:IsA("SurfaceLight") or obj:IsA("Highlight") then
+            pcall(function() obj.Enabled = false end)
+            pcall(function() obj:Destroy() end)
+        elseif obj:IsA("Decal") or obj:IsA("Texture") or obj:IsA("SurfaceAppearance") then
+            pcall(function() obj:Destroy() end)
+        elseif obj:IsA("Explosion") then
+            obj.BlastPressure = 0
+            obj.BlastRadius = 0
+            obj.Visible = false
+        elseif obj:IsA("SpecialMesh") then
+            pcall(function() obj.TextureId = "" end)
+        elseif obj:IsA("Accessory") or obj:IsA("Shirt") or obj:IsA("Pants") or obj:IsA("ShirtGraphic") then
+            local lp = game:GetService("Players").LocalPlayer
+            if not lp or not lp.Character or not obj:IsDescendantOf(lp.Character) then
+                pcall(function() obj:Destroy() end)
+            end
+        elseif obj:IsA("BasePart") and not obj:IsA("Terrain") then
+            obj.Material = Enum.Material.SmoothPlastic
+            obj.Reflectance = 0
+            obj.CastShadow = false
+            if obj:IsA("MeshPart") then
+                pcall(function() obj.TextureID = "" end)
+                pcall(function() obj.RenderFidelity = Enum.RenderFidelity.Performance end)
+            end
+            if isDecorInMap(obj) then
+                obj.Transparency = 1
+                obj.CanCollide = false
+            end
+        end
     end
-    for S,S in ipairs(game:GetDescendants()) do
-        pcall(k,S)
+
+    local list = ws:GetDescendants()
+    for i = 1, #list do
+        pcall(stripObj, list[i])
+        if i % 600 == 0 then task.wait() end
     end
     if getgenv().RuazzLowCpuConnection then
-        getgenv().RuazzLowCpuConnection:Disconnect()
+        pcall(function() getgenv().RuazzLowCpuConnection:Disconnect() end)
     end
-    getgenv().RuazzLowCpuConnection=game.DescendantAdded:Connect(function(S)task.defer(pcall,k,S);end)
-    for S,S in ipairs(b:GetChildren()) do
-        if S:IsA("PostEffect") then
-            S.Enabled=false
-        end
-    end
+    getgenv().RuazzLowCpuConnection = ws.DescendantAdded:Connect(function(o)
+        task.defer(pcall, stripObj, o)
+    end)
+    pcall(function() collectgarbage("collect") end)
 end
 
 Plain_PvP_AutoRaceV3Stalker = function(__up)
