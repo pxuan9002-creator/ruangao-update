@@ -99253,9 +99253,9 @@ Hub_Main = function(__up)
         	mount(gui)
         	Window.Gui = gui
 
-        	local W, H = 530, 305
-        	local preferredScale = isTouchDevice and 0.78 or 0.96
-        	local scaleConfigPath = isTouchDevice and "RuazzUi/MobileScale.txt" or "RuazzUi/PCScale.txt"
+        	local W, H = 490, 290
+        	local preferredScale = isTouchDevice and 0.76 or 0.92
+        	local scaleConfigPath = isTouchDevice and "RuazzUi/MobileScaleV2.txt" or "RuazzUi/PCScaleV2.txt"
         	if isfile and readfile and isfile(scaleConfigPath) then
         		local ok, savedScale = pcall(readfile, scaleConfigPath)
         		savedScale = ok and tonumber(savedScale)
@@ -99276,8 +99276,8 @@ Hub_Main = function(__up)
         		Visible = false,
         		Parent = gui,
         	})
-        	corner(holder, 12)
-        	local holderStroke = stroke(holder, Theme.Stroke, 0.15, 1)
+        	corner(holder, 20)
+        	local holderStroke = stroke(holder, Color3.fromRGB(96, 244, 255), 0.12, 1.5)
 
         	-- Nền Biển Hoàng Hôn Cảng PlayTogether (dựng thuần Roblox UI, hiện 100% mọi máy)
         	local playScene = new("Frame", {
@@ -99288,7 +99288,7 @@ Hub_Main = function(__up)
         		ZIndex = 1,
         		Parent = holder,
         	})
-        	corner(playScene, 12)
+        	corner(playScene, 20)
         	local skyLayer = new("Frame", {
         		Size = UDim2.new(1, 0, 0.56, 0),
         		BackgroundColor3 = Color3.new(1, 1, 1),
@@ -99370,7 +99370,7 @@ Hub_Main = function(__up)
         		ZIndex = 1,
         		Parent = holder,
         	})
-        	corner(bgImg, 12)
+        	corner(bgImg, 20)
         	local bgScrim = new("Frame", {
         		Name = "GlassScrim",
         		Size = UDim2.fromScale(1, 1),
@@ -99380,7 +99380,7 @@ Hub_Main = function(__up)
         		ZIndex = 2,
         		Parent = holder,
         	})
-        	corner(bgScrim, 12)
+        	corner(bgScrim, 20)
         	task.spawn(function()
         		pcall(function()
         			local getAsset = getcustomasset or getsynasset or getasset
@@ -100230,7 +100230,7 @@ Hub_Main = function(__up)
         	end
 
         	local fabHome = o.ButtonPosition or UDim2.new(0, 38, 0.45, 0)
-        	fabSize = isTouchDevice and 44 or 46
+        	fabSize = isTouchDevice and 42 or 44
         	local fab = new("TextButton", {
         		Name = "OpenButton",
         		AnchorPoint = Vector2.new(0.5, 0.5),
@@ -100657,7 +100657,7 @@ Hub_Main = function(__up)
         				LayoutOrder = nextOrder(),
         				Parent = parent,
         			})
-        			corner(f, 6)
+        			corner(f, 9)
         			local s = stroke(f, fillAccent and accent or Theme.Stroke, fillAccent and 0.22 or 0.50)
         			if fillAccent then
         				A(f, "BackgroundColor3")
@@ -100777,7 +100777,7 @@ Hub_Main = function(__up)
         				LayoutOrder = nextOrder(),
         				Parent = targetCol,
         			})
-        			corner(card, 8)
+        			corner(card, 12)
         			stroke(card, Theme.Stroke, 0.30)
         			pad(card, 8, 7, 8, 7)
         			new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder, Parent = card })
@@ -101586,7 +101586,7 @@ Hub_Main = function(__up)
         			ClipsDescendants = true,
         			Parent = tabScroll,
         		})
-        		corner(btn, 7)
+        		corner(btn, 9)
         		local tabStroke = stroke(btn, Theme.Stroke, 1)
         		local iconAsset = TabIcons[o2.Icon] or o2.Icon
         		local icon = new("ImageLabel", {
@@ -101724,7 +101724,7 @@ Hub_Main = function(__up)
         		PlaceholderText = "Tìm nhanh chức năng...", PlaceholderColor3 = Theme.SubText,
         		Font = Theme.Font, TextSize = 12, TextColor3 = Theme.Text, Parent = topbar,
         	})
-        	corner(searchBox, 6)
+        	corner(searchBox, 9)
         	pad(searchBox, 8, 0, 8, 0)
         	local searchPanel = new("ScrollingFrame", {
         		Name = "SearchResults", Size = UDim2.fromScale(1, 1),
