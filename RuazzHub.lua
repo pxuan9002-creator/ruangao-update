@@ -99279,130 +99279,18 @@ Hub_Main = function(__up)
         	corner(holder, 20)
         	local holderStroke = stroke(holder, Color3.fromRGB(96, 244, 255), 0.12, 1.5)
 
-        	-- Nền Biển Hoàng Hôn Cảng PlayTogether (dựng thuần Roblox UI, hiện 100% mọi máy)
-        	local playScene = new("Frame", {
-        		Name = "PlayTogetherScene",
-        		Size = UDim2.fromScale(1, 1),
-        		BackgroundTransparency = 1,
-        		ClipsDescendants = true,
-        		ZIndex = 1,
-        		Parent = holder,
-        	})
-        	corner(playScene, 20)
-        	local skyLayer = new("Frame", {
-        		Size = UDim2.new(1, 0, 0.56, 0),
-        		BackgroundColor3 = Color3.new(1, 1, 1),
-        		BackgroundTransparency = 0.10,
-        		BorderSizePixel = 0,
-        		ZIndex = 1,
-        		Parent = playScene,
-        	})
-        	new("UIGradient", {
-        		Color = ColorSequence.new({
-        			ColorSequenceKeypoint.new(0, Color3.fromRGB(14, 72, 126)),
-        			ColorSequenceKeypoint.new(0.55, Color3.fromRGB(36, 142, 178)),
-        			ColorSequenceKeypoint.new(0.85, Color3.fromRGB(238, 170, 96)),
-        			ColorSequenceKeypoint.new(1, Color3.fromRGB(252, 198, 118)),
-        		}),
-        		Rotation = 90,
-        		Parent = skyLayer,
-        	})
-        	local sunGlow = new("Frame", {
-        		AnchorPoint = Vector2.new(0.5, 0.5),
-        		Position = UDim2.new(0.72, 0, 0.50, 0),
-        		Size = UDim2.fromOffset(120, 120),
-        		BackgroundColor3 = Color3.fromRGB(255, 214, 130),
-        		BackgroundTransparency = 0.62,
-        		BorderSizePixel = 0,
-        		ZIndex = 1,
-        		Parent = playScene,
-        	})
-        	corner(sunGlow, 999)
-        	local sunCore = new("Frame", {
-        		AnchorPoint = Vector2.new(0.5, 0.5),
-        		Position = UDim2.new(0.72, 0, 0.50, 0),
-        		Size = UDim2.fromOffset(48, 48),
-        		BackgroundColor3 = Color3.fromRGB(255, 240, 190),
-        		BackgroundTransparency = 0.25,
-        		BorderSizePixel = 0,
-        		ZIndex = 1,
-        		Parent = playScene,
-        	})
-        	corner(sunCore, 999)
-        	local oceanLayer = new("Frame", {
-        		Position = UDim2.new(0, 0, 0.54, 0),
-        		Size = UDim2.new(1, 0, 0.46, 0),
-        		BackgroundColor3 = Color3.new(1, 1, 1),
-        		BackgroundTransparency = 0.08,
-        		BorderSizePixel = 0,
-        		ZIndex = 1,
-        		Parent = playScene,
-        	})
-        	new("UIGradient", {
-        		Color = ColorSequence.new({
-        			ColorSequenceKeypoint.new(0, Color3.fromRGB(24, 152, 186)),
-        			ColorSequenceKeypoint.new(0.45, Color3.fromRGB(10, 78, 122)),
-        			ColorSequenceKeypoint.new(1, Color3.fromRGB(5, 26, 54)),
-        		}),
-        		Rotation = 90,
-        		Parent = oceanLayer,
-        	})
-        	for wi = 1, 3 do
-        		local wave = new("Frame", {
-        			AnchorPoint = Vector2.new(0.5, 0),
-        			Position = UDim2.new(0.72, 0, 0.58 + wi * 0.09, 0),
-        			Size = UDim2.new(0.28 - wi * 0.05, 0, 0, 3),
-        			BackgroundColor3 = Color3.fromRGB(255, 232, 170),
-        			BackgroundTransparency = 0.55 + wi * 0.1,
-        			BorderSizePixel = 0,
-        			ZIndex = 1,
-        			Parent = playScene,
-        		})
-        		corner(wave, 99)
-        	end
+        	-- Nền kính đại dương trong suốt sạch gọn (hỗ trợ gắn RUAZZ_BG_ASSET nếu có)
         	local bgImg = new("ImageLabel", {
-        		Name = "PlayTogetherBg",
+        		Name = "MenuBg",
         		Size = UDim2.fromScale(1, 1),
         		BackgroundTransparency = 1,
         		Image = (type(RUAZZ_BG_ASSET) == "string" and RUAZZ_BG_ASSET ~= "") and RUAZZ_BG_ASSET or "",
-        		ImageTransparency = 0.08,
+        		ImageTransparency = 0.25,
         		ScaleType = Enum.ScaleType.Crop,
         		ZIndex = 1,
         		Parent = holder,
         	})
         	corner(bgImg, 20)
-        	local bgScrim = new("Frame", {
-        		Name = "GlassScrim",
-        		Size = UDim2.fromScale(1, 1),
-        		BackgroundColor3 = Color3.fromRGB(5, 22, 44),
-        		BackgroundTransparency = 0.62,
-        		BorderSizePixel = 0,
-        		ZIndex = 2,
-        		Parent = holder,
-        	})
-        	corner(bgScrim, 20)
-        	task.spawn(function()
-        		pcall(function()
-        			local getAsset = getcustomasset or getsynasset or getasset
-        			if type(getAsset) ~= "function" or type(writefile) ~= "function" then return end
-        			local bgFile = "ruazz_play_bg_v2.jpg"
-        			local needDownload = (type(isfile) ~= "function") or (not isfile(bgFile))
-        			if not needDownload and type(readfile) == "function" then
-        				local okR, cur = pcall(readfile, bgFile)
-        				if not okR or type(cur) ~= "string" or #cur < 10000 then needDownload = true end
-        			end
-        			if needDownload then
-        				local raw = game:HttpGet("https://raw.githubusercontent.com/pxuan9002-creator/ruangao-update/main/ruazz_bg.jpg")
-        				if type(raw) == "string" and #raw > 10000 then
-        					writefile(bgFile, raw)
-        				end
-        			end
-        			local asset = getAsset(bgFile)
-        			if type(asset) == "string" and #asset > 0 and bgImg and bgImg.Parent then
-        				bgImg.Image = asset
-        			end
-        		end)
-        	end)
 
         	local body = new("Frame", {
         		Name = "Body",
@@ -100230,225 +100118,91 @@ Hub_Main = function(__up)
         	end
 
         	local fabHome = o.ButtonPosition or UDim2.new(0, 38, 0.45, 0)
-        	fabSize = isTouchDevice and 42 or 44
+        	fabSize = isTouchDevice and 44 or 46
         	local fab = new("TextButton", {
         		Name = "OpenButton",
         		AnchorPoint = Vector2.new(0.5, 0.5),
         		Position = fabHome,
         		Size = UDim2.fromOffset(0, 0),
-        		BackgroundTransparency = 1,
+        		BackgroundColor3 = Theme.Surface,
+        		BackgroundTransparency = 0.15,
         		AutoButtonColor = false,
         		Text = "",
         		ZIndex = 10,
         		Visible = false,
         		Parent = gui,
         	})
-        	local fabStroke = stroke(fab, Color3.new(1, 1, 1), 1, 0)
-        	local fabRimLayers = {}
-        	local rimColors = {
-        		Color3.fromRGB(22, 92, 74),
-        		Color3.fromRGB(36, 148, 112),
-        		Color3.fromRGB(58, 212, 160),
-        		Color3.fromRGB(110, 245, 210),
-        		Color3.fromRGB(245, 200, 96),
-        	}
-        	for idx = 1, #rimColors do
-        		fabRimLayers[idx] = new("ImageLabel", {
-        			AnchorPoint = Vector2.new(0.5, 0.5),
-        			Position = UDim2.fromScale(0.5, 0.5),
-        			Size = UDim2.fromScale(1, 1),
-        			BackgroundTransparency = 1,
-        			ScaleType = Enum.ScaleType.Fit,
-        			Image = RUAZZ_LOGO,
-        			ImageColor3 = rimColors[idx],
-        			ImageTransparency = 0.15,
-        			ZIndex = 10 + idx,
-        			Parent = fab,
-        		})
-        	end
+        	corner(fab, 999)
+        	local fabStroke = stroke(fab, Color3.fromRGB(96, 244, 255), 0.15, 1.5)
         	local fabFront = new("ImageLabel", {
         		AnchorPoint = Vector2.new(0.5, 0.5),
         		Position = UDim2.fromScale(0.5, 0.5),
-        		Size = UDim2.fromScale(1, 1),
+        		Size = UDim2.fromScale(0.92, 0.92),
         		BackgroundTransparency = 1,
         		ScaleType = Enum.ScaleType.Fit,
         		Image = RUAZZ_LOGO,
-        		ZIndex = 18,
+        		ZIndex = 12,
         		Parent = fab,
         	})
+        	corner(fabFront, 999)
 
-        	-- Biểu tượng Con Rùa 3D dựng thuần Roblox UI (luôn hiện & xoay 3D kể cả khi executor chặn getcustomasset)
+        	-- Biểu tượng rùa gọn dự phòng nếu executor chặn getcustomasset
         	local fabFallback = new("Frame", {
         		AnchorPoint = Vector2.new(0.5, 0.5),
         		Position = UDim2.fromScale(0.5, 0.5),
-        		Size = UDim2.fromScale(1, 1),
+        		Size = UDim2.fromScale(0.76, 0.76),
         		BackgroundTransparency = 1,
-        		ZIndex = 14,
+        		ZIndex = 11,
         		Parent = fab,
         	})
-        	-- 4 chân rùa
-        	for _, fpos in ipairs({
-        		UDim2.fromScale(0.20, 0.30), UDim2.fromScale(0.80, 0.30),
-        		UDim2.fromScale(0.22, 0.76), UDim2.fromScale(0.78, 0.76),
-        	}) do
-        		local leg = new("Frame", {
-        			AnchorPoint = Vector2.new(0.5, 0.5),
-        			Position = fpos,
-        			Size = UDim2.fromScale(0.22, 0.18),
-        			BackgroundColor3 = Color3.fromRGB(32, 168, 124),
-        			BorderSizePixel = 0,
-        			ZIndex = 14,
-        			Parent = fabFallback,
-        		})
-        		corner(leg, 99)
-        		stroke(leg, Color3.fromRGB(118, 252, 232), 0.35, 1)
-        	end
-        	-- Đầu rùa + 2 mắt đỏ phát sáng
-        	local tHead = new("Frame", {
-        		AnchorPoint = Vector2.new(0.5, 0.5),
-        		Position = UDim2.fromScale(0.5, 0.17),
-        		Size = UDim2.fromScale(0.32, 0.28),
-        		BackgroundColor3 = Color3.fromRGB(44, 210, 152),
-        		BorderSizePixel = 0,
-        		ZIndex = 15,
-        		Parent = fabFallback,
-        	})
-        	corner(tHead, 99)
-        	stroke(tHead, Color3.fromRGB(245, 200, 96), 0.15, 1.2)
-        	for _, ex in ipairs({ 0.30, 0.70 }) do
-        		local eye = new("Frame", {
-        			AnchorPoint = Vector2.new(0.5, 0.5),
-        			Position = UDim2.fromScale(ex, 0.44),
-        			Size = UDim2.fromOffset(3, 3),
-        			BackgroundColor3 = Color3.fromRGB(255, 68, 68),
-        			BorderSizePixel = 0,
-        			ZIndex = 16,
-        			Parent = tHead,
-        		})
-        		corner(eye, 99)
-        	end
-        	-- Mai rùa 3D ánh ngọc + viền vàng kim
         	local tShell = new("Frame", {
         		AnchorPoint = Vector2.new(0.5, 0.5),
         		Position = UDim2.fromScale(0.5, 0.56),
-        		Size = UDim2.fromScale(0.62, 0.64),
-        		BackgroundColor3 = Color3.fromRGB(20, 124, 96),
+        		Size = UDim2.fromScale(0.64, 0.64),
+        		BackgroundColor3 = Color3.fromRGB(24, 152, 114),
         		BorderSizePixel = 0,
-        		ZIndex = 15,
+        		ZIndex = 11,
         		Parent = fabFallback,
         	})
         	corner(tShell, 99)
-        	stroke(tShell, Color3.fromRGB(248, 204, 98), 0.08, 1.8)
-        	new("UIGradient", {
-        		Color = ColorSequence.new({
-        			ColorSequenceKeypoint.new(0, Color3.fromRGB(88, 252, 224)),
-        			ColorSequenceKeypoint.new(0.5, Color3.fromRGB(26, 158, 118)),
-        			ColorSequenceKeypoint.new(1, Color3.fromRGB(10, 62, 54)),
-        		}),
-        		Rotation = 45,
-        		Parent = tShell,
-        	})
-        	local tCore = new("Frame", {
+        	stroke(tShell, Color3.fromRGB(118, 252, 232), 0.2, 1.2)
+        	local tHead = new("Frame", {
         		AnchorPoint = Vector2.new(0.5, 0.5),
-        		Position = UDim2.fromScale(0.5, 0.5),
-        		Size = UDim2.fromScale(0.52, 0.52),
-        		BackgroundColor3 = Color3.fromRGB(118, 252, 232),
-        		BackgroundTransparency = 0.45,
+        		Position = UDim2.fromScale(0.5, 0.16),
+        		Size = UDim2.fromScale(0.32, 0.28),
+        		BackgroundColor3 = Color3.fromRGB(44, 210, 152),
         		BorderSizePixel = 0,
-        		ZIndex = 16,
-        		Parent = tShell,
+        		ZIndex = 11,
+        		Parent = fabFallback,
         	})
-        	corner(tCore, 6)
+        	corner(tHead, 99)
 
-        	local function applyTurtleAsset(asset, makeRound)
-        		if type(asset) ~= "string" or #asset == 0 then return end
-        		if headerLogoImg and headerLogoImg.Parent then
-        			headerLogoImg.Image = asset
-        			if makeRound then corner(headerLogoImg, 999) end
-        		end
-        		if fabFront and fabFront.Parent then
-        			fabFront.Image = asset
-        			if makeRound then corner(fabFront, 999) end
-        		end
-        		for _, rl in ipairs(fabRimLayers) do
-        			if rl and rl.Parent then
-        				rl.Image = asset
-        				if makeRound then corner(rl, 999) end
-        			end
-        		end
-        	end
-
-        	-- Tải logo Rùa 3D (ưu tiên PNG tách nền; tự chuyển sang JPG nếu executor không đọc PNG)
+        	-- Tự nạp logo Con Rùa của bạn (ruazz_turtle_3d.png / RUAZZ_LOGO) và ẩn fallback ngay khi ảnh lên
         	task.spawn(function()
         		pcall(function()
-        			local getAsset = getcustomasset or getsynasset or getasset
-        			if type(getAsset) ~= "function" or type(writefile) ~= "function" then return end
-        			if type(isfolder) == "function" and type(makefolder) == "function" then
-        				if not isfolder("RuazzHub") then makefolder("RuazzHub") end
-        			end
-        			local function loadUrlToAsset(filePath, url)
-        				if type(isfile) ~= "function" or not isfile(filePath) then
-        					local raw = game:HttpGet(url)
-        					if type(raw) == "string" and #raw > 1000 then
-        						writefile(filePath, raw)
-        					end
-        				end
-        				if type(isfile) == "function" and isfile(filePath) then
-        					return getAsset(filePath)
-        				end
-        				return nil
-        			end
-        			local pngAsset = loadUrlToAsset("ruazz_turtle_v2.png", "https://raw.githubusercontent.com/pxuan9002-creator/ruangao-update/main/ruazz_turtle_3d.png")
-        			if pngAsset then applyTurtleAsset(pngAsset, false) end
-        			task.wait(1.2)
         			if fabFront and fabFront.Parent and fabFront.IsLoaded then
-        				if fabFallback and fabFallback.Parent then fabFallback.Visible = false end
+        				fabFallback.Visible = false
         				return
         			end
-        			-- Fallback JPG (tương thích 100% BlueStacks Air / Delta Android)
-        			local jpgAsset = loadUrlToAsset("ruazz_turtle_v2.jpg", "https://raw.githubusercontent.com/pxuan9002-creator/ruangao-update/main/ruazz_turtle_3d.jpg")
-        			if jpgAsset then
-        				applyTurtleAsset(jpgAsset, true)
-        				task.wait(0.8)
-        				if fabFront and fabFront.Parent and fabFront.IsLoaded and fabFallback and fabFallback.Parent then
-        					fabFallback.Visible = false
+        			local getAsset = getcustomasset or getsynasset or getasset
+        			if type(getAsset) ~= "function" or type(writefile) ~= "function" then return end
+        			local tFile = "ruazz_turtle_v2.png"
+        			if type(isfile) ~= "function" or not isfile(tFile) then
+        				local raw = game:HttpGet("https://raw.githubusercontent.com/pxuan9002-creator/ruangao-update/main/ruazz_turtle_3d.png")
+        				if type(raw) == "string" and #raw > 1000 then writefile(tFile, raw) end
+        			end
+        			if type(isfile) == "function" and isfile(tFile) then
+        				local asset = getAsset(tFile)
+        				if type(asset) == "string" and #asset > 0 then
+        					if headerLogoImg and headerLogoImg.Parent then headerLogoImg.Image = asset end
+        					if fabFront and fabFront.Parent then fabFront.Image = asset end
         				end
         			end
+        			task.wait(0.8)
+        			if fabFront and fabFront.Parent and fabFront.IsLoaded and fabFallback and fabFallback.Parent then
+        				fabFallback.Visible = false
+        			end
         		end)
-        	end)
-
-        	-- Hiệu ứng xoay 3D trục Y mượt 60 FPS (có độ dày cạnh nổi ánh kim)
-        	local spinAngle = 0
-        	local RunService3D = game:GetService("RunService")
-        	connect(RunService3D.RenderStepped, function(dt)
-        		if not Window.Alive or not fab or not fab.Parent or not fab.Visible then return end
-        		spinAngle = (spinAngle + (dt or 0.016) * 2.4) % (math.pi * 2)
-        		local c = math.cos(spinAngle)
-        		local sn = math.sin(spinAngle)
-        		local sx = math.max(0.10, math.abs(c))
-        		local tilt = sn * 5
-        		local bobY = math.sin(spinAngle * 2) * 2
-        		local shade = 0.76 + 0.24 * sx
-        		fabFront.Size = UDim2.fromScale(sx, 1)
-        		fabFront.Position = UDim2.new(0.5, 0, 0.5, bobY)
-        		fabFront.Rotation = tilt
-        		fabFront.ImageColor3 = Color3.new(shade, shade, shade)
-        		if fabFallback and fabFallback.Parent and fabFallback.Visible then
-        			fabFallback.Size = UDim2.fromScale(sx, 1)
-        			fabFallback.Position = UDim2.new(0.5, 0, 0.5, bobY)
-        			fabFallback.Rotation = tilt
-        		end
-        		local depthMax = 5.5
-        		local dir = (sn >= 0) and -1 or 1
-        		local sideAmt = math.abs(sn)
-        		for idx, rl in ipairs(fabRimLayers) do
-        			local frac = (#fabRimLayers - idx + 1) / #fabRimLayers
-        			local dx = dir * sideAmt * depthMax * frac
-        			rl.Size = UDim2.fromScale(math.max(0.12, sx + sideAmt * 0.05), 1)
-        			rl.Position = UDim2.new(0.5, dx, 0.5, bobY)
-        			rl.Rotation = tilt
-        			rl.ImageTransparency = 0.12 + (1 - sideAmt) * 0.78
-        		end
         	end)
 
         	local function clampFab(pos)
