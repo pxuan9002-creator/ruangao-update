@@ -99265,9 +99265,9 @@ Hub_Main = function(__up)
         	mount(gui)
         	Window.Gui = gui
 
-        	local W, H = 490, 290
-        	local preferredScale = isTouchDevice and 0.76 or 0.92
-        	local scaleConfigPath = isTouchDevice and "RuazzUi/MobileScaleV2.txt" or "RuazzUi/PCScaleV2.txt"
+        	local W, H = 545, 325
+        	local preferredScale = isTouchDevice and 0.82 or 1.02
+        	local scaleConfigPath = isTouchDevice and "RuazzUi/MobileScaleV3.txt" or "RuazzUi/PCScaleV3.txt"
         	if isfile and readfile and isfile(scaleConfigPath) then
         		local ok, savedScale = pcall(readfile, scaleConfigPath)
         		savedScale = ok and tonumber(savedScale)
@@ -100142,7 +100142,7 @@ Hub_Main = function(__up)
         	end
 
         	local fabHome = o.ButtonPosition or UDim2.new(0, 38, 0.45, 0)
-        	fabSize = isTouchDevice and 44 or 46
+        	fabSize = isTouchDevice and 52 or 56
         	local fab = new("TextButton", {
         		Name = "OpenButton",
         		AnchorPoint = Vector2.new(0.5, 0.5),
