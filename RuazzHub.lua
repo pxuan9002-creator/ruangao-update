@@ -99109,6 +99109,15 @@ Hub_Main = function(__up)
         	["Auto Melee"] = "Tự Cộng Cận Chiến",
         	["Auto Sword"] = "Tự Cộng Kiếm",
         	["Remove Death & Respawn VFX"] = "Tắt Hiệu Ứng Chết/Hồi Sinh",
+        	["Server Uptime"] = "Thời Gian Mở Server",
+        	["Time in Server"] = "Thời Gian Ở Server",
+        	["Place ID"] = "Mã Map (Place ID)",
+        	["JobID"] = "Mã Server (Job ID)",
+        	["Teleport [Job ID]"] = "Vào Server Theo Job ID",
+        	["Copy Job ID"] = "Sao Chép Job ID",
+        	["Hop Server"] = "Đổi Server Ngẫu Nhiên",
+        	["Hop Lower Server"] = "Đổi Server Ít Người",
+        	["Rejoin Server"] = "Vào Lại Server",
         }
 
         local function __ruazz_vi(s)
@@ -99670,63 +99679,102 @@ Hub_Main = function(__up)
         	})
 
         	local sidebar = new("Frame", {
-        		Name = "Sidebar",
+        		Name = "TopTabBar",
         		Position = UDim2.new(0, 0, 0, 47),
-        		Size = UDim2.new(0, sidebarW, 1, -47),
+        		Size = UDim2.new(1, 0, 0, 40),
         		BackgroundColor3 = Theme.Sidebar,
-        		BackgroundTransparency = 0.15,
+        		BackgroundTransparency = 0.08,
         		BorderSizePixel = 0,
         		ClipsDescendants = true,
         		Parent = body,
         	})
-        	corner(sidebar, 12)
         	new("Frame", {
-        		Position = UDim2.new(0, sidebarW, 0, 47),
-        		Size = UDim2.new(0, 1, 1, -47),
+        		Position = UDim2.new(0, 0, 0, 87),
+        		Size = UDim2.new(1, 0, 0, 1),
         		BackgroundColor3 = Theme.Stroke,
-        		BackgroundTransparency = 0.35,
+        		BackgroundTransparency = 0.30,
         		BorderSizePixel = 0,
         		Parent = body,
         	})
 
         	local tabScroll = new("ScrollingFrame", {
-        		Size = UDim2.new(1, 0, 1, -28),
+        		Size = UDim2.new(1, 0, 1, 0),
         		BackgroundTransparency = 1,
         		BorderSizePixel = 0,
         		ScrollBarThickness = 0,
         		CanvasSize = UDim2.new(),
-        		ScrollingDirection = Enum.ScrollingDirection.Y,
+        		AutomaticCanvasSize = Enum.AutomaticSize.X,
+        		ScrollingDirection = Enum.ScrollingDirection.X,
         		Parent = sidebar,
+        	})
+        	pad(tabScroll, 8, 5, 8, 5)
+        	new("UIListLayout", {
+        		FillDirection = Enum.FillDirection.Horizontal,
+        		VerticalAlignment = Enum.VerticalAlignment.Center,
+        		Padding = UDim.new(0, 6),
+        		SortOrder = Enum.SortOrder.LayoutOrder,
+        		Parent = tabScroll,
         	})
 
         	local pill_ = new("Frame", {
-        		Position = UDim2.new(0, 8, 0, 17),
-        		Size = UDim2.fromOffset(3, 14),
-        		BackgroundColor3 = accent,
-        		BorderSizePixel = 0,
-        		ZIndex = 2,
+        		Size = UDim2.fromOffset(0, 0),
+        		BackgroundTransparency = 1,
         		Visible = false,
-        		Parent = tabScroll,
+        		Parent = sidebar,
         	})
-        	corner(pill_, 2)
-        	A(pill_, "BackgroundColor3")
 
-        	local hint = label({
+        	local footerBar = new("Frame", {
+        		Name = "FooterBar",
         		AnchorPoint = Vector2.new(0, 1),
-        		Position = UDim2.new(0, 12, 1, -8),
-        		Size = UDim2.new(1, -24, 0, 14),
-        		Text = isTouchDevice and "" or (toggleKey.Name .. " to toggle"),
+        		Position = UDim2.new(0, 0, 1, 0),
+        		Size = UDim2.new(1, 0, 0, 24),
+        		BackgroundColor3 = Theme.Sidebar,
+        		BackgroundTransparency = 0.10,
+        		BorderSizePixel = 0,
+        		Parent = body,
+        	})
+        	new("Frame", {
+        		Size = UDim2.new(1, 0, 0, 1),
+        		BackgroundColor3 = Theme.Stroke,
+        		BackgroundTransparency = 0.40,
+        		BorderSizePixel = 0,
+        		Parent = footerBar,
+        	})
+        	local footDot = new("Frame", {
+        		AnchorPoint = Vector2.new(0, 0.5),
+        		Position = UDim2.new(0, 10, 0.5, 0),
+        		Size = UDim2.fromOffset(6, 6),
+        		BackgroundColor3 = Theme.Success,
+        		BorderSizePixel = 0,
+        		Parent = footerBar,
+        	})
+        	corner(footDot, 3)
+        	label({
+        		Position = UDim2.new(0, 22, 0, 0),
+        		Size = UDim2.new(0.55, 0, 1, 0),
+        		Text = "Ruazz Horizon • Blox Fruits TV",
+        		TextSize = 10,
+        		Font = Theme.FontBold,
+        		TextColor3 = Theme.SubText,
+        		TextXAlignment = Enum.TextXAlignment.Left,
+        		Parent = footerBar,
+        	})
+        	local hint = label({
+        		AnchorPoint = Vector2.new(1, 0),
+        		Position = UDim2.new(1, -10, 0, 0),
+        		Size = UDim2.new(0.45, -10, 1, 0),
+        		Text = isTouchDevice and "Vuốt thanh tab ở trên để đổi mục" or ("Phím bật/tắt: " .. toggleKey.Name),
         		TextSize = 10,
         		TextColor3 = Theme.SubText,
         		TextTransparency = 0,
-        		TextXAlignment = Enum.TextXAlignment.Left,
-        		Parent = sidebar,
+        		TextXAlignment = Enum.TextXAlignment.Right,
+        		Parent = footerBar,
         	})
 
         	local content = new("Frame", {
         		Name = "Content",
-        		Position = UDim2.new(0, sidebarW + 1, 0, 47),
-        		Size = UDim2.new(1, -(sidebarW + 1), 1, -47),
+        		Position = UDim2.new(0, 0, 0, 88),
+        		Size = UDim2.new(1, 0, 1, -112),
         		BackgroundTransparency = 1,
         		ClipsDescendants = true,
         		Parent = body,
@@ -100373,14 +100421,27 @@ Hub_Main = function(__up)
 
         		function api:Section(arg)
         			local o2 = opts(arg)
+        			local targetCol = sectionParent
+        			if api.ColLeft and api.ColRight then
+        				api._secCount = (api._secCount or 0) + 1
+        				if api._secCount == 1 then
+        					api.ColLeft.Size = UDim2.new(1, 0, 0, 0)
+        					api.ColRight.Visible = false
+        					targetCol = api.ColLeft
+        				else
+        					api.ColLeft.Size = UDim2.new(0.5, -4, 0, 0)
+        					api.ColRight.Visible = true
+        					targetCol = (api._secCount % 2 == 1) and api.ColLeft or api.ColRight
+        				end
+        			end
         			local card = new("Frame", {
         				Size = UDim2.new(1, 0, 0, 0),
         				AutomaticSize = Enum.AutomaticSize.Y,
         				BackgroundColor3 = Theme.Surface,
-        				BackgroundTransparency = 0.15,
+        				BackgroundTransparency = 0.10,
         				BorderSizePixel = 0,
         				LayoutOrder = nextOrder(),
-        				Parent = sectionParent,
+        				Parent = targetCol,
         			})
         			corner(card, 8)
         			stroke(card, Theme.Stroke, 0.30)
@@ -100392,15 +100453,16 @@ Hub_Main = function(__up)
         				LayoutOrder = 0,
         				Parent = card,
         			})
-        			label({
+        			local secLbl = label({
         				Position = UDim2.new(0, 2, 0, 0),
         				Size = UDim2.new(1, -4, 1, 0),
         				Text = string.upper(o2.Name or "Section"),
         				Font = Theme.FontBold,
-        				TextSize = 11,
-        				TextColor3 = Theme.SubText,
+        				TextSize = 10,
+        				TextColor3 = accent,
         				Parent = head,
         			})
+        			A(secLbl, "TextColor3")
         			if api.Page then parent = card end
         			local sec = {}
         			attach(sec, card, scroller)
@@ -100411,9 +100473,9 @@ Hub_Main = function(__up)
         			local frame = elementFrame(0)
         			frame.AutomaticSize = Enum.AutomaticSize.Y
         			frame:SetAttribute("RuazzParagraphText", o2.Text or "")
-        			pad(frame, 12, 8, 12, 8)
-        			new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder, Parent = frame })
-        			label({ Text = o2.Title or "", Font = Theme.FontBold, TextSize = 13, TextWrapped = true,
+        			pad(frame, 10, 7, 10, 7)
+        			new("UIListLayout", { Padding = UDim.new(0, 3), SortOrder = Enum.SortOrder.LayoutOrder, Parent = frame })
+        			label({ Text = __ruazz_vi(o2.Title or ""), Font = Theme.FontBold, TextSize = 12, TextWrapped = true,
         				Size = UDim2.new(1, 0, 0, 16), AutomaticSize = Enum.AutomaticSize.Y, Parent = frame })
         			local body = label({ Name = "ParagraphBody", Text = o2.Text or "", TextColor3 = Theme.SubText,
         				TextSize = 12, TextWrapped = true, LayoutOrder = 1, Size = UDim2.new(1, 0, 0, 0),
@@ -101144,32 +101206,40 @@ Hub_Main = function(__up)
         	end
 
         	local function styleTab(t, on)
-        		tween(t.TabButton, 0.16, { BackgroundTransparency = on and 0.25 or 1 })
+        		tween(t.TabButton, 0.16, { BackgroundTransparency = on and 0.18 or 1 })
         		tween(t.NameLabel, 0.16, { TextColor3 = on and Theme.Text or Theme.SubText })
         		tween(t.IconLabel, 0.16, { ImageColor3 = on and accent or Theme.SubText })
+        		if t.Underline then
+        			tween(t.Underline, 0.18, { BackgroundTransparency = on and 0 or 1 })
+        		end
+        		if t.TabStroke then
+        			tween(t.TabStroke, 0.16, { Transparency = on and 0.35 or 1 })
+        		end
         	end
 
         	function Window:AddTab(arg)
         		local o2 = opts(arg)
         		local index = #Window.Tabs + 1
         		local tab = { Index = index }
-        		local top = 8 + (index - 1) * 36
+        		local tabText = o2.Name or "Tab"
+        		local btnW = math.max(76, math.ceil(textWidth(tabText, 12, Theme.FontBold)) + 36)
 
         		local btn = new("TextButton", {
-        			Position = UDim2.new(0, 8, 0, top),
-        			Size = UDim2.new(1, -16, 0, 32),
+        			Size = UDim2.fromOffset(btnW, 30),
         			BackgroundColor3 = Theme.Element,
         			BackgroundTransparency = 1,
         			AutoButtonColor = false,
         			Text = "",
+        			LayoutOrder = index,
         			ClipsDescendants = true,
         			Parent = tabScroll,
         		})
         		corner(btn, 7)
+        		local tabStroke = stroke(btn, Theme.Stroke, 1)
         		local iconAsset = TabIcons[o2.Icon] or o2.Icon
         		local icon = new("ImageLabel", {
-        			Position = UDim2.new(0, 10, 0.5, -9),
-        			Size = UDim2.fromOffset(18, 18),
+        			Position = UDim2.new(0, 8, 0.5, -7),
+        			Size = UDim2.fromOffset(14, 14),
         			BackgroundTransparency = 1,
         			Image = iconAsset or "rbxassetid://88105946054940",
         			ImageColor3 = Theme.SubText,
@@ -101177,22 +101247,35 @@ Hub_Main = function(__up)
         		})
 
         		local nameLabel = label({
-        			Position = UDim2.new(0, 34, 0, 0),
-        			Size = UDim2.new(1, -40, 1, 0),
-        			Text = o2.Name or "Tab",
-        			TextSize = 13,
+        			Position = UDim2.new(0, 26, 0, 0),
+        			Size = UDim2.new(1, -32, 1, 0),
+        			Text = tabText,
+        			Font = Theme.FontBold,
+        			TextSize = 12,
         			TextColor3 = Theme.SubText,
         			TextTruncate = Enum.TextTruncate.AtEnd,
         			Parent = btn,
         		})
 
+        		local underline = new("Frame", {
+        			AnchorPoint = Vector2.new(0.5, 1),
+        			Position = UDim2.new(0.5, 0, 1, 0),
+        			Size = UDim2.new(0.72, 0, 0, 2),
+        			BackgroundColor3 = accent,
+        			BackgroundTransparency = 1,
+        			BorderSizePixel = 0,
+        			Parent = btn,
+        		})
+        		corner(underline, 2)
+        		A(underline, "BackgroundColor3")
+
         		local page = new("ScrollingFrame", {
-        			Name = o2.Name or "Tab",
+        			Name = tabText,
         			Size = UDim2.new(1, 0, 1, 0),
         			BackgroundTransparency = 1,
         			BorderSizePixel = 0,
         			ScrollBarThickness = 3,
-        			ScrollBarImageTransparency = 0.5,
+        			ScrollBarImageTransparency = 0.45,
         			CanvasSize = UDim2.new(),
         			AutomaticCanvasSize = Enum.AutomaticSize.Y,
         			ScrollingDirection = Enum.ScrollingDirection.Y,
@@ -101200,19 +101283,43 @@ Hub_Main = function(__up)
         			Parent = content,
         		})
         		A(page, "ScrollBarImageColor3")
-        		pad(page, isTouchDevice and 8 or 12, isTouchDevice and 8 or 12, isTouchDevice and 8 or 12, isTouchDevice and 8 or 12)
-        		new("UIListLayout", { Padding = UDim.new(0, isTouchDevice and 6 or 10), SortOrder = Enum.SortOrder.LayoutOrder, Parent = page })
+        		pad(page, 10, 8, 10, 10)
+
+        		local colLeft = new("Frame", {
+        			Name = "ColLeft",
+        			Position = UDim2.new(0, 0, 0, 0),
+        			Size = UDim2.new(1, 0, 0, 0),
+        			AutomaticSize = Enum.AutomaticSize.Y,
+        			BackgroundTransparency = 1,
+        			Parent = page,
+        		})
+        		new("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder, Parent = colLeft })
+
+        		local colRight = new("Frame", {
+        			Name = "ColRight",
+        			Position = UDim2.new(0.5, 4, 0, 0),
+        			Size = UDim2.new(0.5, -4, 0, 0),
+        			AutomaticSize = Enum.AutomaticSize.Y,
+        			BackgroundTransparency = 1,
+        			Visible = false,
+        			Parent = page,
+        		})
+        		new("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder, Parent = colRight })
 
         		tab.TabButton = btn
+        		tab.TabStroke = tabStroke
+        		tab.Underline = underline
         		tab.IconLabel = icon
         		tab.NameLabel = nameLabel
         		tab.Page = page
-        		attach(tab, page, page)
+        		tab.ColLeft = colLeft
+        		tab.ColRight = colRight
+        		attach(tab, colLeft, page)
 
         		if not isTouchDevice then
         			btn.MouseEnter:Connect(function()
         				if Window.Current ~= tab then
-        					tween(btn, 0.14, { BackgroundTransparency = 0.6 })
+        					tween(btn, 0.14, { BackgroundTransparency = 0.55 })
         					tween(nameLabel, 0.14, { TextColor3 = Theme.Text })
         				end
         			end)
@@ -101238,7 +101345,6 @@ Hub_Main = function(__up)
         		end)
 
         		table.insert(Window.Tabs, tab)
-        		tabScroll.CanvasSize = UDim2.new(0, 0, 0, 16 + #Window.Tabs * 36)
         		if index == 1 then
         			Window:SelectTab(tab)
         		end
@@ -101256,9 +101362,6 @@ Hub_Main = function(__up)
         		Window.Current = tab
         		tab.Page.Visible = true
         		styleTab(tab, true)
-        		local y = 8 + (tab.Index - 1) * 36 + 9
-        		pill_.Position = UDim2.new(0, 8, 0, y)
-        		pill_.Visible = true
         	end
 
         	local searchBox = new("TextBox", {
@@ -109250,7 +109353,7 @@ Hub_Main = function(__up)
         _R[649] = _R[98]
         _R[649], _R[650] = _R[649].Notify, _R[649]
         _R[651] = { Title = "Script Đã Tải Xong" }
-        _R[653] = _R[92]("Thank For Using Ruazz Hub")
+        _R[653] = _R[92]("Cảm ơn bạn đã dùng Ruazz Hub")
         _R[651].Text = _R[653]
         _R[651].Image = RUAZZ_LOGO
         _R[651].Duration = 5
