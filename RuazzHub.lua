@@ -101552,19 +101552,7 @@ Hub_Main = function(__up)
         	end
 
         	local __RUAZZ_HIDE_WEBHOOK = true
-        	local __RUAZZ_TAB_MERGE = {
-        		["ESP"] = "Chung",
-        		["Dịch Chuyển"] = "Chung",
-        		["Chỉ Số"] = "Chung",
-        		["Đổi SV"] = "Chung",
-        		["Cày Cấp"] = "Auto Farm",
-        		["Cấp 3000"] = "Auto Farm",
-        		["NV & Đồ"] = "Auto Farm",
-        		["Nâng Tộc"] = "Nâng Tộc",
-        		["Draco"] = "Nâng Tộc",
-        		["Cài Đặt"] = "Cài Đặt",
-        		["Giao Diện"] = "Cài Đặt",
-        	}
+        	local __RUAZZ_TAB_MERGE = {}
         	local __RUAZZ_GROUP_TABS = {}
 
         	function Window:AddTab(arg)
