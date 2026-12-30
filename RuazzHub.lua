@@ -820,59 +820,33 @@ Plain_Perf_LowCpuMode = function()
         pcall(function() settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Level04 end)
     end)
 
+    -- Chỉ giảm đồ hoạ vật liệu/bóng đổ trên workspace.Map (KHÔNG xóa/tắt bất kỳ hiệu ứng chiêu thức nào!)
     local mapFolder = ws:FindFirstChild("Map")
-    local decorKeywords = { "tree", "leaf", "leaves", "bush", "grass", "flower", "foliage", "pebble", "cloud", "waterfall", "splash", "mist", "fog", "debris", "decor", "plant", "vine", "fern" }
-    local keepKeywords = { "portal", "door", "chest", "fruit", "spawn", "quest", "chimney", "gift", "torch", "lever", "button", "npc", "boat", "ship", "pedestal", "shrine", "temple", "egg", "volcano", "gear", "mirage" }
-
-    local function isDecorInMap(obj)
-        local n = string.lower(obj.Name)
-        for _, k in ipairs(keepKeywords) do
-            if n:find(k, 1, true) then return false end
-        end
-        if obj:FindFirstChildOfClass("ClickDetector") or obj:FindFirstChildOfClass("ProximityPrompt") or obj:FindFirstChildOfClass("Seat") then
-            return false
-        end
-        for _, k in ipairs(decorKeywords) do
-            if n:find(k, 1, true) then return true end
-        end
-        return false
-    end
-
-    -- Chỉ tối ưu tài nguyên trong workspace.Map (tuyệt đối KHÔNG đụng chiêu/skill/nhân vật)
-    local function stripMapObj(obj)
+    local function stripMapPart(obj)
         if not obj or not obj.Parent then return end
-        if obj:IsA("Decal") or obj:IsA("Texture") then
-            obj.Transparency = 1
-        elseif obj:IsA("ParticleEmitter") then
-            obj.Rate = 0
-        elseif obj:IsA("Fire") or obj:IsA("Smoke") or obj:IsA("Sparkles") or obj:IsA("PointLight") or obj:IsA("SpotLight") or obj:IsA("SurfaceLight") then
-            obj.Enabled = false
-        elseif obj:IsA("BasePart") and not obj:IsA("Terrain") then
+        if obj:IsA("BasePart") and not obj:IsA("Terrain") then
             obj.Material = Enum.Material.SmoothPlastic
             obj.Reflectance = 0
             obj.CastShadow = false
             if obj:IsA("MeshPart") then
                 pcall(function() obj.TextureID = "" end)
             end
-            if isDecorInMap(obj) then
-                obj.Transparency = 1
-                obj.CanCollide = false
-            end
+        elseif obj:IsA("Decal") or obj:IsA("Texture") then
+            obj.Transparency = 1
         end
     end
 
     if mapFolder then
         local list = mapFolder:GetDescendants()
         for i = 1, #list do
-            pcall(stripMapObj, list[i])
+            pcall(stripMapPart, list[i])
             if i % 800 == 0 then task.wait() end
         end
         if getgenv().RuazzLowCpuConnection then
             pcall(function() getgenv().RuazzLowCpuConnection:Disconnect() end)
         end
-        -- Chỉ tối ưu khi đảo mới load vào workspace.Map, KHÔNG can thiệp chiêu thức/VFX chiến đấu
         getgenv().RuazzLowCpuConnection = mapFolder.DescendantAdded:Connect(function(o)
-            task.defer(pcall, stripMapObj, o)
+            task.defer(pcall, stripMapPart, o)
         end)
     end
 end
@@ -98454,7 +98428,7 @@ Hub_Main = function(__up)
         BringEnemy = _R[511]
         _R[511] = Fn_Useskills
         Useskills = _R[511]
-        _R[512] = "local gg = getrawmetatable(game)\nlocal hookEnvironment = getgenv()\nlocal old, isRealExecutor = gg.__namecall, type(identifyexecutor)==\"function\" and tostring(identifyexecutor()):lower()==\"real\"\nif isRealExecutor then old=function(self, ...) return self[getnamecallmethod()](self, ...) end end\nif isRealExecutor or not getgenv().RuazzOriginalNamecall then\n    getgenv().RuazzOriginalNamecall = old\nend\nsetreadonly(gg, false)\nlocal function handler(self, ...)\n    local method = getnamecallmethod()\n    local args = {...}\n    local aim = hookEnvironment.Mousepos\n    if method == \"FireServer\" and self.Name == \"RemoteEvent\" and aim and tostring(aim.X) ~= \"nan\"\n        and (((_G.AutoFarmGeneral or _G.FarmTyrant or _G.AutoFarmNear) and (_G.FarmMastery_G or _G.FarmMastery_Dev)) or\n            _G.FarmBlazeEM or _G.Prehis_Skills or\n            _G.SeaBeast1 or _G.FishBoat or _G.PGB or _G.Leviathan1 or _G.AutoTrialRace or _G.Defeating or\n            _G.Auto_RaceV3 or _G.AimMethod) then\n        if #args == 1 and typeof(args[1]) == \"Vector3\" then\n            args[1] = aim.Position\n            return old(self, unpack(args))\n        elseif #args == 1 and typeof(args[1]) == \"CFrame\" then\n            args[1] = aim\n            return old(self, unpack(args))\n        end\n    end\n    return old(self, ...)\nend\ngg.__namecall = isRealExecutor and handler or newcclosure(handler)\nsetreadonly(gg, true)\n"
+        _R[512] = "if getgenv().RuazzNamecallHooked then return end\ngetgenv().RuazzNamecallHooked = true\nlocal gg = getrawmetatable(game)\nlocal hookEnvironment = getgenv()\nlocal old, isRealExecutor = gg.__namecall, type(identifyexecutor)==\"function\" and tostring(identifyexecutor()):lower()==\"real\"\nif isRealExecutor then old=function(self, ...) return self[getnamecallmethod()](self, ...) end end\nif isRealExecutor or not getgenv().RuazzOriginalNamecall then\n    getgenv().RuazzOriginalNamecall = old\nend\nsetreadonly(gg, false)\nlocal function handler(self, ...)\n    local okAim, aimArg = pcall(function()\n        local method = getnamecallmethod()\n        if method ~= \"FireServer\" or self.Name ~= \"RemoteEvent\" then return nil end\n        local aim = hookEnvironment.Mousepos\n        if not aim or tostring(aim.X) == \"nan\" then return nil end\n        if not ((((_G.AutoFarmGeneral or _G.FarmTyrant or _G.AutoFarmNear) and (_G.FarmMastery_G or _G.FarmMastery_Dev)) or\n            _G.FarmBlazeEM or _G.Prehis_Skills or\n            _G.SeaBeast1 or _G.FishBoat or _G.PGB or _G.Leviathan1 or _G.AutoTrialRace or _G.Defeating or\n            _G.Auto_RaceV3 or _G.AimMethod)) then return nil end\n        return aim\n    end)\n    if okAim and aimArg then\n        local n = select(\"#\", ...)\n        if n == 1 then\n            local a1 = select(1, ...)\n            if typeof(a1) == \"Vector3\" then\n                return old(self, aimArg.Position)\n            elseif typeof(a1) == \"CFrame\" then\n                return old(self, aimArg)\n            end\n        end\n    end\n    return old(self, ...)\nend\ngg.__namecall = isRealExecutor and handler or newcclosure(handler)\nsetreadonly(gg, true)\n"
         _R[511] = loadstring
         _R[511] = _R[511](_R[512])
         _R[511]()
