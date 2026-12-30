@@ -825,7 +825,6 @@ Plain_Perf_LowCpuMode = function()
     local keepKeywords = { "portal", "door", "chest", "fruit", "spawn", "quest", "chimney", "gift", "torch", "lever", "button", "npc", "boat", "ship", "pedestal", "shrine", "temple", "egg", "volcano", "gear", "mirage" }
 
     local function isDecorInMap(obj)
-        if not mapFolder or not obj:IsDescendantOf(mapFolder) then return false end
         local n = string.lower(obj.Name)
         for _, k in ipairs(keepKeywords) do
             if n:find(k, 1, true) then return false end
@@ -839,26 +838,15 @@ Plain_Perf_LowCpuMode = function()
         return false
     end
 
-    -- Xử lý siêu nhẹ, KHÔNG gọi :Destroy() để không bao giờ gây đơ/kẹt chiêu
-    local function muteVfxFast(obj)
-        if obj:IsA("ParticleEmitter") then
-            obj.Enabled = false
-            obj.Rate = 0
-        elseif obj:IsA("Trail") or obj:IsA("Beam") then
-            obj.Enabled = false
-        elseif obj:IsA("Fire") or obj:IsA("Smoke") or obj:IsA("Sparkles") or obj:IsA("PointLight") or obj:IsA("SpotLight") or obj:IsA("SurfaceLight") or obj:IsA("Highlight") then
-            obj.Enabled = false
-        elseif obj:IsA("Explosion") then
-            obj.Visible = false
-        end
-    end
-
-    local function stripInitial(obj)
+    -- Chỉ tối ưu tài nguyên trong workspace.Map (tuyệt đối KHÔNG đụng chiêu/skill/nhân vật)
+    local function stripMapObj(obj)
         if not obj or not obj.Parent then return end
-        if obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Beam") or obj:IsA("Fire") or obj:IsA("Smoke") or obj:IsA("Sparkles") or obj:IsA("PointLight") or obj:IsA("SpotLight") or obj:IsA("SurfaceLight") or obj:IsA("Highlight") or obj:IsA("Explosion") then
-            muteVfxFast(obj)
-        elseif obj:IsA("Decal") or obj:IsA("Texture") then
+        if obj:IsA("Decal") or obj:IsA("Texture") then
             obj.Transparency = 1
+        elseif obj:IsA("ParticleEmitter") then
+            obj.Rate = 0
+        elseif obj:IsA("Fire") or obj:IsA("Smoke") or obj:IsA("Sparkles") or obj:IsA("PointLight") or obj:IsA("SpotLight") or obj:IsA("SurfaceLight") then
+            obj.Enabled = false
         elseif obj:IsA("BasePart") and not obj:IsA("Terrain") then
             obj.Material = Enum.Material.SmoothPlastic
             obj.Reflectance = 0
@@ -873,18 +861,20 @@ Plain_Perf_LowCpuMode = function()
         end
     end
 
-    local list = ws:GetDescendants()
-    for i = 1, #list do
-        pcall(stripInitial, list[i])
-        if i % 800 == 0 then task.wait() end
+    if mapFolder then
+        local list = mapFolder:GetDescendants()
+        for i = 1, #list do
+            pcall(stripMapObj, list[i])
+            if i % 800 == 0 then task.wait() end
+        end
+        if getgenv().RuazzLowCpuConnection then
+            pcall(function() getgenv().RuazzLowCpuConnection:Disconnect() end)
+        end
+        -- Chỉ tối ưu khi đảo mới load vào workspace.Map, KHÔNG can thiệp chiêu thức/VFX chiến đấu
+        getgenv().RuazzLowCpuConnection = mapFolder.DescendantAdded:Connect(function(o)
+            task.defer(pcall, stripMapObj, o)
+        end)
     end
-    if getgenv().RuazzLowCpuConnection then
-        pcall(function() getgenv().RuazzLowCpuConnection:Disconnect() end)
-    end
-    -- Hook mới chỉ tắt VFX (Enabled=false), không Destroy, không quét Map → tung chiêu mượt 100% không đơ!
-    getgenv().RuazzLowCpuConnection = ws.DescendantAdded:Connect(function(o)
-        pcall(muteVfxFast, o)
-    end)
 end
 
 Plain_PvP_AutoRaceV3Stalker = function(__up)
