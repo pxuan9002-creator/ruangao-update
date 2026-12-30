@@ -799,7 +799,7 @@ Plain_Perf_LowCpuMode = function()
                 pcall(sethiddenproperty, tr, "Decoration", false)
             end
             for _, c in ipairs(tr:GetChildren()) do
-                if c:IsA("Clouds") then pcall(function() c:Destroy() end) end
+                if c:IsA("Clouds") then pcall(function() c.Enabled = false end) end
             end
         end
         lt.GlobalShadows = false
@@ -809,24 +809,19 @@ Plain_Perf_LowCpuMode = function()
         lt.EnvironmentDiffuseScale = 0
         lt.EnvironmentSpecularScale = 0
         lt.ShadowSoftness = 0
-        if type(sethiddenproperty) == "function" then
-            pcall(sethiddenproperty, lt, "Technology", Enum.Technology.Compatibility)
-        end
         for _, c in ipairs(lt:GetChildren()) do
-            if c:IsA("PostEffect") or c:IsA("Atmosphere") or c:IsA("Sky") or c:IsA("Clouds") then
-                pcall(function()
-                    if c:IsA("PostEffect") then c.Enabled = false end
-                    c:Destroy()
-                end)
+            if c:IsA("PostEffect") or c:IsA("Clouds") then
+                pcall(function() c.Enabled = false end)
+            elseif c:IsA("Atmosphere") then
+                pcall(function() c.Density = 0; c.Haze = 0; c.Glare = 0 end)
             end
         end
         pcall(function() settings().Rendering.QualityLevel = Enum.QualityLevel.Level01 end)
         pcall(function() settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Level04 end)
-        pcall(function() settings().Physics.PhysicsEnvironmentalThrottle = Enum.EnviromentalPhysicsThrottle.Skip end)
     end)
 
     local mapFolder = ws:FindFirstChild("Map")
-    local decorKeywords = { "tree", "leaf", "leaves", "bush", "grass", "flower", "foliage", "pebble", "cloud", "waterfall", "splash", "mist", "fog", "vfx", "fx", "debris", "decor", "plant", "vine", "fern" }
+    local decorKeywords = { "tree", "leaf", "leaves", "bush", "grass", "flower", "foliage", "pebble", "cloud", "waterfall", "splash", "mist", "fog", "debris", "decor", "plant", "vine", "fern" }
     local keepKeywords = { "portal", "door", "chest", "fruit", "spawn", "quest", "chimney", "gift", "torch", "lever", "button", "npc", "boat", "ship", "pedestal", "shrine", "temple", "egg", "volcano", "gear", "mirage" }
 
     local function isDecorInMap(obj)
@@ -844,31 +839,32 @@ Plain_Perf_LowCpuMode = function()
         return false
     end
 
-    local function stripObj(obj)
-        if not obj or not obj.Parent then return end
-        if obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Beam") or obj:IsA("Fire") or obj:IsA("Smoke") or obj:IsA("Sparkles") or obj:IsA("PointLight") or obj:IsA("SpotLight") or obj:IsA("SurfaceLight") or obj:IsA("Highlight") then
-            pcall(function() obj.Enabled = false end)
-            pcall(function() obj:Destroy() end)
-        elseif obj:IsA("Decal") or obj:IsA("Texture") or obj:IsA("SurfaceAppearance") then
-            pcall(function() obj:Destroy() end)
+    -- Xử lý siêu nhẹ, KHÔNG gọi :Destroy() để không bao giờ gây đơ/kẹt chiêu
+    local function muteVfxFast(obj)
+        if obj:IsA("ParticleEmitter") then
+            obj.Enabled = false
+            obj.Rate = 0
+        elseif obj:IsA("Trail") or obj:IsA("Beam") then
+            obj.Enabled = false
+        elseif obj:IsA("Fire") or obj:IsA("Smoke") or obj:IsA("Sparkles") or obj:IsA("PointLight") or obj:IsA("SpotLight") or obj:IsA("SurfaceLight") or obj:IsA("Highlight") then
+            obj.Enabled = false
         elseif obj:IsA("Explosion") then
-            obj.BlastPressure = 0
-            obj.BlastRadius = 0
             obj.Visible = false
-        elseif obj:IsA("SpecialMesh") then
-            pcall(function() obj.TextureId = "" end)
-        elseif obj:IsA("Accessory") or obj:IsA("Shirt") or obj:IsA("Pants") or obj:IsA("ShirtGraphic") then
-            local lp = game:GetService("Players").LocalPlayer
-            if not lp or not lp.Character or not obj:IsDescendantOf(lp.Character) then
-                pcall(function() obj:Destroy() end)
-            end
+        end
+    end
+
+    local function stripInitial(obj)
+        if not obj or not obj.Parent then return end
+        if obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Beam") or obj:IsA("Fire") or obj:IsA("Smoke") or obj:IsA("Sparkles") or obj:IsA("PointLight") or obj:IsA("SpotLight") or obj:IsA("SurfaceLight") or obj:IsA("Highlight") or obj:IsA("Explosion") then
+            muteVfxFast(obj)
+        elseif obj:IsA("Decal") or obj:IsA("Texture") then
+            obj.Transparency = 1
         elseif obj:IsA("BasePart") and not obj:IsA("Terrain") then
             obj.Material = Enum.Material.SmoothPlastic
             obj.Reflectance = 0
             obj.CastShadow = false
             if obj:IsA("MeshPart") then
                 pcall(function() obj.TextureID = "" end)
-                pcall(function() obj.RenderFidelity = Enum.RenderFidelity.Performance end)
             end
             if isDecorInMap(obj) then
                 obj.Transparency = 1
@@ -879,16 +875,16 @@ Plain_Perf_LowCpuMode = function()
 
     local list = ws:GetDescendants()
     for i = 1, #list do
-        pcall(stripObj, list[i])
-        if i % 600 == 0 then task.wait() end
+        pcall(stripInitial, list[i])
+        if i % 800 == 0 then task.wait() end
     end
     if getgenv().RuazzLowCpuConnection then
         pcall(function() getgenv().RuazzLowCpuConnection:Disconnect() end)
     end
+    -- Hook mới chỉ tắt VFX (Enabled=false), không Destroy, không quét Map → tung chiêu mượt 100% không đơ!
     getgenv().RuazzLowCpuConnection = ws.DescendantAdded:Connect(function(o)
-        task.defer(pcall, stripObj, o)
+        pcall(muteVfxFast, o)
     end)
-    pcall(function() collectgarbage("collect") end)
 end
 
 Plain_PvP_AutoRaceV3Stalker = function(__up)
