@@ -100539,7 +100539,7 @@ Hub_Main = function(__up)
 
         	local function attach(api, parent, scroller)
         		local sectionParent = parent
-        		local order = 0
+        		local order = api._orderBase or 0
         		local function nextOrder()
         			order += 1
         			return order
@@ -101441,7 +101441,35 @@ Hub_Main = function(__up)
         	end
 
         	local __RUAZZ_HIDE_WEBHOOK = true
-        	local __RUAZZ_TAB_MERGE = {}
+        	local __RUAZZ_TAB_MERGE = {
+        		["Đổi SV"] = { group = "Chung", base = 1000 },
+        		["Dịch Chuyển"] = { group = "Chung", base = 2000 },
+        		["Chỉ Số"] = { group = "Chung", base = 3000 },
+        		["Cày Cấp"] = { group = "Auto Farm", base = 1000 },
+        		["Cấp 3000"] = { group = "Auto Farm", base = 2000 },
+        		["Nâng Tộc"] = { group = "Nâng Tộc", base = 1000 },
+        		["Draco"] = { group = "Nâng Tộc", base = 2000 },
+        		["Cài Đặt"] = { group = "Cài Đặt", base = 1000 },
+        		["Giao Diện"] = { group = "Cài Đặt", base = 2000 },
+        	}
+        	local __RUAZZ_TAB_ORDER = {
+        		["Cộng Đồng"] = 1,
+        		["Server"] = 2,
+        		["Chung"] = 3,
+        		["Auto Farm"] = 4,
+        		["Chiến Đấu"] = 5,
+        		["Cày Gộp"] = 6,
+        		["NV & Đồ"] = 7,
+        		["Noel"] = 8,
+        		["Cửa Hàng"] = 9,
+        		["Trái & Raid"] = 10,
+        		["Nâng Tộc"] = 11,
+        		["Biển"] = 12,
+        		["Câu Cá"] = 13,
+        		["PvP"] = 14,
+        		["ESP"] = 15,
+        		["Cài Đặt"] = 16,
+        	}
         	local __RUAZZ_GROUP_TABS = {}
 
         	function Window:AddTab(arg)
@@ -101454,22 +101482,24 @@ Hub_Main = function(__up)
         			attach(hTab, hPage, hPage)
         			return hTab
         		end
-        		local tabText = __RUAZZ_TAB_MERGE[rawName] or rawName
+        		local mInfo = __RUAZZ_TAB_MERGE[rawName]
+        		local tabText = mInfo and mInfo.group or rawName
+        		local orderBase = mInfo and mInfo.base or 0
         		if __RUAZZ_GROUP_TABS[tabText] then
         			local gTab = __RUAZZ_GROUP_TABS[tabText]
-        			local proxy = { Page = gTab.Page, ColLeft = gTab.ColLeft, ColRight = gTab.ColRight, _group = gTab }
+        			local proxy = { Page = gTab.Page, ColLeft = gTab.ColLeft, ColRight = gTab.ColRight, _group = gTab, _orderBase = orderBase }
         			attach(proxy, gTab.ColLeft, gTab.Page)
         			return proxy
         		end
         		local index = #Window.Tabs + 1
-        		local tab = { Index = index }
+        		local tab = { Index = index, _orderBase = orderBase }
         		local btn = new("TextButton", {
         			Size = UDim2.new(1, 0, 0, 32),
         			BackgroundColor3 = Color3.fromRGB(16, 92, 140),
         			BackgroundTransparency = 1,
         			AutoButtonColor = false,
         			Text = "",
-        			LayoutOrder = index,
+        			LayoutOrder = __RUAZZ_TAB_ORDER[tabText] or (50 + index),
         			ClipsDescendants = true,
         			Parent = tabScroll,
         		})
