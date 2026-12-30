@@ -99115,6 +99115,11 @@ Hub_Main = function(__up)
         	["Auto Melee"] = "Cộng Võ",
         	["Auto Sword"] = "Cộng Kiếm",
         	["Remove Death & Respawn VFX"] = "Tắt VFX Chết",
+        	["Remove Hit VFX"] = "Tắt VFX Đánh",
+        	["Turn on Low CPU"] = "Giảm Đồ Hoạ",
+        	["Auto Turn on Low CPU"] = "Tự Giảm Đồ Hoạ",
+        	["Remove Sky Fog"] = "Xóa Sương Mù",
+        	["Remove Rocks"] = "Xóa Đá Biển",
         	["Server Uptime"] = "Giờ Mở SV",
         	["Time in Server"] = "Giờ Ở SV",
         	["Place ID"] = "Mã Map",
@@ -99272,14 +99277,24 @@ Hub_Main = function(__up)
         	corner(holder, 12)
         	local holderStroke = stroke(holder, Theme.Stroke, 0.15, 1)
 
+        	-- Nền gradient kính đại dương dự phòng + ảnh Cảng Biển PlayTogether
+        	new("UIGradient", {
+        		Color = ColorSequence.new({
+        			ColorSequenceKeypoint.new(0, Color3.fromRGB(10, 44, 78)),
+        			ColorSequenceKeypoint.new(0.55, Color3.fromRGB(6, 26, 54)),
+        			ColorSequenceKeypoint.new(1, Color3.fromRGB(4, 16, 36)),
+        		}),
+        		Rotation = 90,
+        		Parent = holder,
+        	})
         	local bgImg = new("ImageLabel", {
         		Name = "PlayTogetherBg",
         		Size = UDim2.fromScale(1, 1),
         		BackgroundTransparency = 1,
         		Image = "",
-        		ImageTransparency = 0.14,
+        		ImageTransparency = 0.08,
         		ScaleType = Enum.ScaleType.Crop,
-        		ZIndex = 0,
+        		ZIndex = 1,
         		Parent = holder,
         	})
         	corner(bgImg, 12)
@@ -99287,9 +99302,9 @@ Hub_Main = function(__up)
         		Name = "GlassScrim",
         		Size = UDim2.fromScale(1, 1),
         		BackgroundColor3 = Color3.fromRGB(5, 22, 44),
-        		BackgroundTransparency = 0.48,
+        		BackgroundTransparency = 0.62,
         		BorderSizePixel = 0,
-        		ZIndex = 1,
+        		ZIndex = 2,
         		Parent = holder,
         	})
         	corner(bgScrim, 12)
@@ -99297,21 +99312,21 @@ Hub_Main = function(__up)
         		pcall(function()
         			local getAsset = getcustomasset or getsynasset or getasset
         			if type(getAsset) ~= "function" or type(writefile) ~= "function" then return end
-        			if type(isfolder) == "function" and type(makefolder) == "function" then
-        				if not isfolder("RuazzHub") then makefolder("RuazzHub") end
+        			local bgFile = "ruazz_play_bg_v2.jpg"
+        			local needDownload = (type(isfile) ~= "function") or (not isfile(bgFile))
+        			if not needDownload and type(readfile) == "function" then
+        				local okR, cur = pcall(readfile, bgFile)
+        				if not okR or type(cur) ~= "string" or #cur < 10000 then needDownload = true end
         			end
-        			local bgFile = "RuazzHub/play_bg.jpg"
-        			if type(isfile) ~= "function" or not isfile(bgFile) then
+        			if needDownload then
         				local raw = game:HttpGet("https://raw.githubusercontent.com/pxuan9002-creator/ruangao-update/main/ruazz_bg.jpg")
-        				if type(raw) == "string" and #raw > 1000 then
+        				if type(raw) == "string" and #raw > 10000 then
         					writefile(bgFile, raw)
         				end
         			end
-        			if type(isfile) == "function" and isfile(bgFile) then
-        				local asset = getAsset(bgFile)
-        				if type(asset) == "string" and #asset > 0 and bgImg and bgImg.Parent then
-        					bgImg.Image = asset
-        				end
+        			local asset = getAsset(bgFile)
+        			if type(asset) == "string" and #asset > 0 and bgImg and bgImg.Parent then
+        				bgImg.Image = asset
         			end
         		end)
         	end)
@@ -99323,7 +99338,7 @@ Hub_Main = function(__up)
         		Size = UDim2.fromScale(1, 1),
         		BackgroundTransparency = 1,
         		BorderSizePixel = 0,
-        		ZIndex = 2,
+        		ZIndex = 3,
         		Parent = holder,
         	})
 
@@ -100251,7 +100266,7 @@ Hub_Main = function(__up)
         				end
         				return nil
         			end
-        			local pngAsset = loadUrlToAsset("RuazzHub/turtle_3d_v1.png", "https://raw.githubusercontent.com/pxuan9002-creator/ruangao-update/main/ruazz_turtle_3d.png")
+        			local pngAsset = loadUrlToAsset("ruazz_turtle_v2.png", "https://raw.githubusercontent.com/pxuan9002-creator/ruangao-update/main/ruazz_turtle_3d.png")
         			if pngAsset then applyTurtleAsset(pngAsset, false) end
         			task.wait(1.2)
         			if fabFront and fabFront.Parent and fabFront.IsLoaded then
@@ -100259,7 +100274,7 @@ Hub_Main = function(__up)
         				return
         			end
         			-- Fallback JPG (tương thích 100% BlueStacks Air / Delta Android)
-        			local jpgAsset = loadUrlToAsset("RuazzHub/turtle_3d_v1.jpg", "https://raw.githubusercontent.com/pxuan9002-creator/ruangao-update/main/ruazz_turtle_3d.jpg")
+        			local jpgAsset = loadUrlToAsset("ruazz_turtle_v2.jpg", "https://raw.githubusercontent.com/pxuan9002-creator/ruangao-update/main/ruazz_turtle_3d.jpg")
         			if jpgAsset then
         				applyTurtleAsset(jpgAsset, true)
         				task.wait(0.8)
