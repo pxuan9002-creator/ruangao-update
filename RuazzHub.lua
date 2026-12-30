@@ -100189,7 +100189,49 @@ Hub_Main = function(__up)
         		Parent = fab,
         	})
 
-        	-- Tải & gắn logo Rùa 3D tách nền trong suốt
+        	-- Huy hiệu dự phòng luôn hiện khi ảnh chưa tải xong (tránh mất nút)
+        	local fabFallback = new("Frame", {
+        		AnchorPoint = Vector2.new(0.5, 0.5),
+        		Position = UDim2.fromScale(0.5, 0.5),
+        		Size = UDim2.fromScale(0.86, 0.86),
+        		BackgroundColor3 = Theme.Surface,
+        		BackgroundTransparency = 0.12,
+        		BorderSizePixel = 0,
+        		ZIndex = 12,
+        		Parent = fab,
+        	})
+        	corner(fabFallback, 999)
+        	stroke(fabFallback, accent, 0.1, 2)
+        	label({
+        		Size = UDim2.fromScale(1, 1),
+        		Text = "RZ",
+        		Font = Theme.FontBold,
+        		TextSize = 18,
+        		TextColor3 = accent,
+        		TextXAlignment = Enum.TextXAlignment.Center,
+        		ZIndex = 13,
+        		Parent = fabFallback,
+        	})
+
+        	local function applyTurtleAsset(asset, makeRound)
+        		if type(asset) ~= "string" or #asset == 0 then return end
+        		if headerLogoImg and headerLogoImg.Parent then
+        			headerLogoImg.Image = asset
+        			if makeRound then corner(headerLogoImg, 999) end
+        		end
+        		if fabFront and fabFront.Parent then
+        			fabFront.Image = asset
+        			if makeRound then corner(fabFront, 999) end
+        		end
+        		for _, rl in ipairs(fabRimLayers) do
+        			if rl and rl.Parent then
+        				rl.Image = asset
+        				if makeRound then corner(rl, 999) end
+        			end
+        		end
+        	end
+
+        	-- Tải logo Rùa 3D (ưu tiên PNG tách nền; tự chuyển sang JPG nếu executor không đọc PNG)
         	task.spawn(function()
         		pcall(function()
         			local getAsset = getcustomasset or getsynasset or getasset
@@ -100197,21 +100239,32 @@ Hub_Main = function(__up)
         			if type(isfolder) == "function" and type(makefolder) == "function" then
         				if not isfolder("RuazzHub") then makefolder("RuazzHub") end
         			end
-        			local tFile = "RuazzHub/turtle_3d_v1.png"
-        			if type(isfile) ~= "function" or not isfile(tFile) then
-        				local raw = game:HttpGet("https://raw.githubusercontent.com/pxuan9002-creator/ruangao-update/main/ruazz_turtle_3d.png")
-        				if type(raw) == "string" and #raw > 1000 then
-        					writefile(tFile, raw)
-        				end
-        			end
-        			if type(isfile) == "function" and isfile(tFile) then
-        				local asset = getAsset(tFile)
-        				if type(asset) == "string" and #asset > 0 then
-        					if headerLogoImg and headerLogoImg.Parent then headerLogoImg.Image = asset end
-        					if fabFront and fabFront.Parent then fabFront.Image = asset end
-        					for _, rl in ipairs(fabRimLayers) do
-        						if rl and rl.Parent then rl.Image = asset end
+        			local function loadUrlToAsset(filePath, url)
+        				if type(isfile) ~= "function" or not isfile(filePath) then
+        					local raw = game:HttpGet(url)
+        					if type(raw) == "string" and #raw > 1000 then
+        						writefile(filePath, raw)
         					end
+        				end
+        				if type(isfile) == "function" and isfile(filePath) then
+        					return getAsset(filePath)
+        				end
+        				return nil
+        			end
+        			local pngAsset = loadUrlToAsset("RuazzHub/turtle_3d_v1.png", "https://raw.githubusercontent.com/pxuan9002-creator/ruangao-update/main/ruazz_turtle_3d.png")
+        			if pngAsset then applyTurtleAsset(pngAsset, false) end
+        			task.wait(1.2)
+        			if fabFront and fabFront.Parent and fabFront.IsLoaded then
+        				if fabFallback and fabFallback.Parent then fabFallback.Visible = false end
+        				return
+        			end
+        			-- Fallback JPG (tương thích 100% BlueStacks Air / Delta Android)
+        			local jpgAsset = loadUrlToAsset("RuazzHub/turtle_3d_v1.jpg", "https://raw.githubusercontent.com/pxuan9002-creator/ruangao-update/main/ruazz_turtle_3d.jpg")
+        			if jpgAsset then
+        				applyTurtleAsset(jpgAsset, true)
+        				task.wait(0.8)
+        				if fabFront and fabFront.Parent and fabFront.IsLoaded and fabFallback and fabFallback.Parent then
+        					fabFallback.Visible = false
         				end
         			end
         		end)
