@@ -98804,8 +98804,8 @@ Hub_Main = function(__up)
         	Element = Color3.fromRGB(8, 34, 62),
         	ElementHover = Color3.fromRGB(16, 68, 112),
         	Stroke = Color3.fromRGB(86, 214, 248),
-        	Text = Color3.fromRGB(244, 252, 255),
-        	SubText = Color3.fromRGB(184, 226, 250),
+        	Text = Color3.fromRGB(255, 255, 255),
+        	SubText = Color3.fromRGB(214, 242, 255),
         	Off = Color3.fromRGB(30, 64, 98),
         	Success = Color3.fromRGB(46, 226, 156),
         	Warn = Color3.fromRGB(252, 162, 68),
@@ -99265,9 +99265,9 @@ Hub_Main = function(__up)
         	mount(gui)
         	Window.Gui = gui
 
-        	local W, H = 545, 325
-        	local preferredScale = isTouchDevice and 0.82 or 1.02
-        	local scaleConfigPath = isTouchDevice and "RuazzUi/MobileScaleV3.txt" or "RuazzUi/PCScaleV3.txt"
+        	local W, H = 640, 380
+        	local preferredScale = isTouchDevice and 0.96 or 1.12
+        	local scaleConfigPath = isTouchDevice and "RuazzUi/MobileScaleV4.txt" or "RuazzUi/PCScaleV4.txt"
         	if isfile and readfile and isfile(scaleConfigPath) then
         		local ok, savedScale = pcall(readfile, scaleConfigPath)
         		savedScale = ok and tonumber(savedScale)
@@ -99288,8 +99288,8 @@ Hub_Main = function(__up)
         		Visible = false,
         		Parent = gui,
         	})
-        	corner(holder, 20)
-        	local holderStroke = stroke(holder, Color3.fromRGB(96, 244, 255), 0.12, 1.5)
+        	corner(holder, 14)
+        	local holderStroke = stroke(holder, Color3.fromRGB(96, 244, 255), 0.08, 1.6)
 
         	-- Nền kính đại dương trong suốt sạch gọn (hỗ trợ gắn RUAZZ_BG_ASSET nếu có)
         	local bgImg = new("ImageLabel", {
@@ -99297,24 +99297,24 @@ Hub_Main = function(__up)
         		Size = UDim2.fromScale(1, 1),
         		BackgroundTransparency = 1,
         		Image = (type(RUAZZ_BG) == "string" and RUAZZ_BG ~= "") and RUAZZ_BG or ((type(RUAZZ_BG_ASSET) == "string" and RUAZZ_BG_ASSET ~= "") and RUAZZ_BG_ASSET or ""),
-        		ImageTransparency = 0.3,
+        		ImageTransparency = 0,
         		ScaleType = Enum.ScaleType.Crop,
         		ZIndex = 1,
         		Parent = holder,
         	})
-        	corner(bgImg, 20)
+        	corner(bgImg, 14)
 
         	-- Lớp phủ tối nhẹ để chữ vẫn đọc rõ trên nền biển
         	local bgDim = new("Frame", {
         		Name = "MenuBgDim",
         		Size = UDim2.fromScale(1, 1),
-        		BackgroundColor3 = Theme.Background,
-        		BackgroundTransparency = 0.35,
+        		BackgroundColor3 = Color3.fromRGB(6, 24, 48),
+        		BackgroundTransparency = 0.80,
         		BorderSizePixel = 0,
         		ZIndex = 2,
         		Parent = holder,
         	})
-        	corner(bgDim, 20)
+        	corner(bgDim, 14)
 
         	local body = new("Frame", {
         		Name = "Body",
@@ -99613,14 +99613,15 @@ Hub_Main = function(__up)
         		Name = "Topbar",
         		Size = UDim2.new(1, 0, 0, 46),
         		BackgroundColor3 = Color3.fromRGB(8, 38, 68),
-        		BackgroundTransparency = 0.44,
+        		BackgroundTransparency = 0.68,
         		BorderSizePixel = 0,
         		Parent = body,
         	})
+        	corner(topbar, 14)
 
         	local logo = new("Frame", {
-        		Position = UDim2.new(0, 10, 0.5, -15),
-        		Size = UDim2.fromOffset(30, 30),
+        		Position = UDim2.new(0, 10, 0.5, -17),
+        		Size = UDim2.fromOffset(34, 34),
         		BackgroundTransparency = 1,
         		BorderSizePixel = 0,
         		Parent = topbar,
@@ -99742,7 +99743,7 @@ Hub_Main = function(__up)
         		Position = UDim2.new(0, 0, 0, 47),
         		Size = UDim2.new(0, sidebarW, 1, -71),
         		BackgroundColor3 = Color3.fromRGB(6, 28, 54),
-        		BackgroundTransparency = 0.42,
+        		BackgroundTransparency = 0.66,
         		BorderSizePixel = 0,
         		ClipsDescendants = true,
         		Parent = body,
@@ -99788,10 +99789,11 @@ Hub_Main = function(__up)
         		Position = UDim2.new(0, 0, 1, 0),
         		Size = UDim2.new(1, 0, 0, 24),
         		BackgroundColor3 = Color3.fromRGB(5, 22, 44),
-        		BackgroundTransparency = 0.40,
+        		BackgroundTransparency = 0.72,
         		BorderSizePixel = 0,
         		Parent = body,
         	})
+        	corner(footerBar, 14)
         	new("Frame", {
         		Size = UDim2.new(1, 0, 0, 1),
         		BackgroundColor3 = Color3.fromRGB(118, 236, 255),
@@ -100144,7 +100146,7 @@ Hub_Main = function(__up)
         	end
 
         	local fabHome = o.ButtonPosition or UDim2.new(0, 38, 0.45, 0)
-        	fabSize = isTouchDevice and 52 or 56
+        	fabSize = isTouchDevice and 72 or 76
         	local fab = new("TextButton", {
         		Name = "OpenButton",
         		AnchorPoint = Vector2.new(0.5, 0.5),
@@ -100419,7 +100421,7 @@ Hub_Main = function(__up)
         			local f = new("Frame", {
         				Size = UDim2.new(1, 0, 0, height or 38),
         				BackgroundColor3 = fillAccent and accent or Theme.Element,
-        				BackgroundTransparency = fillAccent and 0.12 or 0.50,
+        				BackgroundTransparency = fillAccent and 0.12 or 0.68,
         				BorderSizePixel = 0,
         				LayoutOrder = nextOrder(),
         				Parent = parent,
@@ -100473,7 +100475,7 @@ Hub_Main = function(__up)
         		end
 
         		local function interactive(f, s, target, base, isAccent)
-        			local rest = base or 0.50
+        			local rest = base or 0.68
         			local hover = math.max(rest - 0.16, 0.04)
         			local press = math.max(rest - 0.26, 0)
         			if not isTouchDevice then
@@ -100531,7 +100533,7 @@ Hub_Main = function(__up)
         				Size = UDim2.new(1, 0, 0, 0),
         				AutomaticSize = Enum.AutomaticSize.Y,
         				BackgroundColor3 = Theme.Surface,
-        				BackgroundTransparency = 0.46,
+        				BackgroundTransparency = 0.64,
         				BorderSizePixel = 0,
         				LayoutOrder = nextOrder(),
         				Parent = targetCol,
